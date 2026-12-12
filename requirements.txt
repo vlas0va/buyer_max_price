@@ -1,0 +1,20 @@
+# Версии, на которых шёл итоговый прогон (из uv.lock). torch - под CUDA 13.0 (нужно для RTX 50xx):
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+# для карт до RTX 40xx подойдёт и CUDA 12.6: --index-url https://download.pytorch.org/whl/cu126
+numpy==2.4.6
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+catboost==1.2.10
+torch==2.14.1
+transformers==5.27.0
+accelerate==1.16.0
+safetensors==0.8.0
+peft==0.22.0
+bitsandbytes==0.50.2
+huggingface_hub==2.6.0
+tqdm==4.66.5
+pytest==9.2.0
+ipykernel==7.4.0
+nbconvert==7.17.2

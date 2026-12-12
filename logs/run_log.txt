@@ -1,0 +1,2222 @@
+# Журнал всех прогонов (artifacts/logs/run.log), шаги до 2026-12-10 19:40 - на RTX 3060 Laptop 6 ГБ, дальше - на RTX 5060 8 ГБ.
+# Трейсбеки ошибок окружения свёрнуты до последней строки; тексты переписок в журнал не пишутся.
+
+[pipeline 01:35:19] старт 00_diagnostics.ipynb
+
+=== 2026-12-10 01:35:23 CV_MODE=kfold SMOKE=False ===
+доля вертикалей:
+           train    val   test
+vertical
+Transport  0.301  0.396  0.388
+Goods      0.250  0.251  0.272
+Realty     0.229  0.190  0.173
+Services   0.219  0.164  0.167
+
+доля диалогов с ценой:
+           train    val
+vertical
+Goods      0.386  0.347
+Realty     0.294  0.229
+Services   0.129  0.079
+Transport  0.494  0.520
+
+где встречается текст ответа: {'покупатель': 0.9965, 'только продавец': 0.0027, 'нигде': 0.0007}
+
+суффиксы после числа (top-25): [('', 5530), ('₽', 282), (' млн', 185), ('к', 183), (' тысяч', 175), ('т', 173), (' тыс', 169), ('р', 166), ('тр', 94), ('<без цифр>', 90), (' рублей', 78), (' т', 66), (' руб', 66), (' р', 63), ('\xa0₽', 60), ('млн', 55), (' тр', 52), ('тыс', 48), (' к', 32), (' тысяч рублей', 31), ('т.р', 29), (' т.р', 20), ('т.р.', 19), (' т р', 17), (' тысячи', 16)]
+ответов без цифр (словами): 90
+
+потолок regex-кандидатов: 0.9924 (61 промахов из 8042)
+{'Goods': 0.9955, 'Realty': 0.9873, 'Services': 0.9852, 'Transport': 0.9938}
+кандидатов на диалог: 2.71, диалогов без кандидатов: 0.414
+промахи (примеры эталонов): ['2', '1.500.000.Р', '220', '3000', '40, т. ₽', '70.тр', '2миль500т', '105.тыс', '750000 тысяч рубль в рубль', '25. Мл', '2000 р', '1 000 000', '160', '7000', '1500 за 1 кв. м', '200к', '40 ежемесячный', '1 ,7', '7', '2', '200 00₽', '6000', 'один миллион восемьсот руб', '1000000м л.н. рублей', '6/500']
+[pipeline 01:35:26] готово 00_diagnostics.ipynb за 0.1 мин
+[pipeline 01:35:26] старт 01_candidates.ipynb
+
+=== 2026-12-10 01:35:30 CV_MODE=kfold SMOKE=False ===
+кандидатов: 58768, потолок (верный текст в пуле): 0.9924
+по типам у верных кандидатов: {'num': 5474, 'num+unit': 2348, 'word': 87, 'num+word': 34, 'compound': 29, 'range': 6}
+[pipeline 01:35:38] старт 00_diagnostics.ipynb
+
+=== 2026-12-10 01:35:42 CV_MODE=kfold SMOKE=False ===
+доля вертикалей:
+           train    val   test
+vertical
+Transport  0.301  0.396  0.388
+Goods      0.250  0.251  0.272
+Realty     0.229  0.190  0.173
+Services   0.219  0.164  0.167
+
+доля диалогов с ценой:
+           train    val
+vertical
+Goods      0.386  0.347
+Realty     0.294  0.229
+Services   0.129  0.079
+Transport  0.494  0.520
+
+где встречается текст ответа: {'покупатель': 0.9965, 'только продавец': 0.0027, 'нигде': 0.0007}
+
+суффиксы после числа (top-25): [('', 5530), ('₽', 282), (' млн', 185), ('к', 183), (' тысяч', 175), ('т', 173), (' тыс', 169), ('р', 166), ('тр', 94), ('<без цифр>', 90), (' рублей', 78), (' т', 66), (' руб', 66), (' р', 63), ('\xa0₽', 60), ('млн', 55), (' тр', 52), ('тыс', 48), (' к', 32), (' тысяч рублей', 31), ('т.р', 29), (' т.р', 20), ('т.р.', 19), (' т р', 17), (' тысячи', 16)]
+ответов без цифр (словами): 90
+
+потолок regex-кандидатов: 0.9924 (61 промахов из 8042)
+{'Goods': 0.9955, 'Realty': 0.9873, 'Services': 0.9852, 'Transport': 0.9938}
+кандидатов на диалог: 2.71, диалогов без кандидатов: 0.414
+промахи (примеры эталонов): ['2', '1.500.000.Р', '220', '3000', '40, т. ₽', '70.тр', '2миль500т', '105.тыс', '750000 тысяч рубль в рубль', '25. Мл', '2000 р', '1 000 000', '160', '7000', '1500 за 1 кв. м', '200к', '40 ежемесячный', '1 ,7', '7', '2', '200 00₽', '6000', 'один миллион восемьсот руб', '1000000м л.н. рублей', '6/500']
+[pipeline 01:35:46] готово 00_diagnostics.ipynb за 0.1 мин
+[pipeline 01:35:46] старт 01_candidates.ipynb
+
+=== 2026-12-10 01:35:50 CV_MODE=kfold SMOKE=False ===
+кандидатов: 58768, потолок (верный текст в пуле): 0.9924
+по типам у верных кандидатов: {'num': 5474, 'num+unit': 2348, 'word': 87, 'num+word': 34, 'compound': 29, 'range': 6}
+эвристика: max значение, всегда цена macro-F1=0.5763 | Goods=0.7100 Trans=0.7960 Realt=0.6115 Servi=0.1876
+если цена есть, max-значение угадывает текст в 0.860 случаев: главная сложность - решить, назвал ли покупатель цену вообще
+[pipeline 01:35:56] готово 01_candidates.ipynb за 0.2 мин
+[pipeline 01:35:56] старт 04_train_ranker.ipynb
+
+=== 2026-12-10 01:36:00 CV_MODE=kfold SMOKE=False ===
+rurob: нет (02 rurob не запускался) - без неё
+modern: нет (02 modern не запускался) - без неё
+llm: нет (03 не запускался) - без неё
+кандидатов: 58768 (диалогов с кандидатами 13764 из 23484), тест 7928
+потолок: правильный текст есть среди кандидатов у 0.9924 диалогов с ценой
+признаков: 69
+lgb_binary: итерации по фолдам [621, 854, 700, 912, 982]
+catboost: итерации по фолдам [1216, 1408, 1318, 1593, 2092]
+
+--- отдельные модели (OOF) ---
+ранжировщик lgb_binary (все)       macro-F1=0.8074 | Goods=0.8827 Trans=0.9092 Realt=0.8276 Servi=0.6100
+ранжировщик lgb_binary (только val) macro-F1=0.7952 | Goods=0.8885 Trans=0.9145 Realt=0.7950 Servi=0.5825
+ранжировщик catboost (все)         macro-F1=0.8091 | Goods=0.8863 Trans=0.9028 Realt=0.8317 Servi=0.6158
+ранжировщик catboost (только val)  macro-F1=0.7997 | Goods=0.9068 Trans=0.9120 Realt=0.8220 Servi=0.5581
+
+веса бленда: {'lgb_binary': 0.8, 'catboost': 0.19999999999999996}
+БЛЕНД (все)                        macro-F1=0.8106 | Goods=0.8848 Trans=0.9088 Realt=0.8303 Servi=0.6184
+БЛЕНД (только val)                 macro-F1=0.7949 | Goods=0.9008 Trans=0.9137 Realt=0.8051 Servi=0.5600
+пороги: {'Goods': 0.46, 'Transport': 0.445, 'Realty': 0.415, 'Services': 0.235}
+порог по 'all' -> оценка на val    macro-F1=0.7945 | Goods=0.8994 Trans=0.9137 Realt=0.8051 Servi=0.5600
+порог по 'val' -> оценка на val    macro-F1=0.8016 | Goods=0.8994 Trans=0.9136 Realt=0.7896 Servi=0.6038
+lgb_binary: дообучен на 58768 строках, 895 итераций
+catboost: дообучен на 58768 строках, 1677 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+shape_prior        0.1389
+value_rank         0.1342
+kind_id            0.1164
+value_rel_max      0.0752
+value_log          0.0442
+unit_follows       0.0424
+r_offer            0.0371
+vert               0.0364
+is_max_value       0.0246
+msg_len            0.0236
+l_za               0.0224
+next_char          0.0215
+rel_seller_max     0.0192
+n_cands_dialog     0.0189
+r_nonprice         0.0176
+cand_order         0.0174
+len_chars          0.0163
+pos_in_msg         0.0141
+n_cands_msg        0.0133
+rel_seller_last    0.0126
+[pipeline 01:47:35] готово 04_train_ranker.ipynb за 11.7 мин
+[pipeline 01:47:35] старт 05_predict.ipynb
+
+=== 2026-12-10 01:47:39 CV_MODE=kfold SMOKE=False ===
+источники: только ручные признаки, OOF macro-F1 = 0.8106
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.346                 0.330               0.347
+Realty                  0.266                 0.227               0.229
+Services                0.098                 0.089               0.079
+Transport               0.519                 0.507               0.520
+цены с запятой (будут в кавычках): 29
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 01:47:42] готово 05_predict.ipynb за 0.1 мин
+[pipeline 01:47:42] версия v1_base: OOF macro-F1 = 0.8106, источники = [] -> submission/answer_v1_base.csv
+[pipeline 01:47:42] старт 02a_train_qa_rurob.ipynb
+
+=== 2026-12-10 01:47:48 CV_MODE=kfold SMOKE=False ===
+модель rurob: ai-forever/ruRoberta-large, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob f0] train: 13286 диалогов, 14397 окон, токенизация 10 c
+[rurob f0] ep0 200/1800 loss=2.0862 65 c
+[rurob f0] ep0 400/1800 loss=1.2669 132 c
+[rurob f0] ep0 600/1800 loss=0.9533 195 c
+[rurob f0] ep0 800/1800 loss=0.7818 254 c
+[rurob f0] ep0 1000/1800 loss=0.6787 316 c
+[rurob f0] ep0 1200/1800 loss=0.6063 377 c
+[rurob f0] ep0 1400/1800 loss=0.5521 439 c
+[rurob f0] ep0 1600/1800 loss=0.5101 501 c
+[rurob f0] ep0 1800/1800 loss=0.4817 562 c
+[rurob f0] эпоха 0: loss=0.4817, 562 c
+[rurob f0] эпоха 0: отложенный фолд macro-F1=0.8592 Goods=0.919 Trans=0.923 Realt=0.887 Servi=0.708
+[rurob f0] ep1 200/1800 loss=0.1880 56 c
+[rurob f0] ep1 400/1800 loss=0.1765 117 c
+[rurob f0] ep1 600/1800 loss=0.1857 181 c
+[rurob f0] ep1 800/1800 loss=0.1814 246 c
+[rurob f0] ep1 1000/1800 loss=0.1754 307 c
+[rurob f0] ep1 1200/1800 loss=0.1701 365 c
+[rurob f0] ep1 1400/1800 loss=0.1686 422 c
+[rurob f0] ep1 1600/1800 loss=0.1736 481 c
+[rurob f0] ep1 1800/1800 loss=0.1734 538 c
+[rurob f0] эпоха 1: loss=0.1734, 538 c
+[rurob f0] эпоха 1: отложенный фолд macro-F1=0.8788 Goods=0.933 Trans=0.944 Realt=0.902 Servi=0.737
+[rurob f0] ep2 200/1800 loss=0.0901 59 c
+[rurob f0] ep2 400/1800 loss=0.1076 118 c
+[rurob f0] ep2 600/1800 loss=0.1153 178 c
+[rurob f0] ep2 800/1800 loss=0.1156 242 c
+[rurob f0] ep2 1000/1800 loss=0.1196 301 c
+[rurob f0] ep2 1200/1800 loss=0.1173 359 c
+[rurob f0] ep2 1400/1800 loss=0.1186 416 c
+[rurob f0] ep2 1600/1800 loss=0.1195 475 c
+[rurob f0] ep2 1800/1800 loss=0.1178 532 c
+[rurob f0] эпоха 2: loss=0.1178, 532 c
+[rurob f0] эпоха 2: отложенный фолд macro-F1=0.8844 Goods=0.929 Trans=0.946 Realt=0.910 Servi=0.752
+фолд 0: 39.0 мин
+[rurob f1] train: 13325 диалогов, 14500 окон, токенизация 8 c
+[rurob f1] ep0 200/1813 loss=2.0959 58 c
+[rurob f1] ep0 400/1813 loss=1.2755 120 c
+[rurob f1] ep0 600/1813 loss=0.9403 177 c
+[rurob f1] ep0 800/1813 loss=0.7794 237 c
+[rurob f1] ep0 1000/1813 loss=0.6723 297 c
+[rurob f1] ep0 1200/1813 loss=0.5992 357 c
+[rurob f1] ep0 1400/1813 loss=0.5436 414 c
+[rurob f1] ep0 1600/1813 loss=0.5067 474 c
+[rurob f1] ep0 1800/1813 loss=0.4757 534 c
+[rurob f1] эпоха 0: loss=0.4752, 538 c
+[rurob f1] эпоха 0: отложенный фолд macro-F1=0.8817 Goods=0.920 Trans=0.941 Realt=0.874 Servi=0.792
+[rurob f1] ep1 200/1813 loss=0.1540 54 c
+[rurob f1] ep1 400/1813 loss=0.1726 118 c
+[rurob f1] ep1 600/1813 loss=0.1796 181 c
+[rurob f1] ep1 800/1813 loss=0.1823 247 c
+[rurob f1] ep1 1000/1813 loss=0.1695 311 c
+[rurob f1] ep1 1200/1813 loss=0.1751 367 c
+[rurob f1] ep1 1400/1813 loss=0.1743 425 c
+[rurob f1] ep1 1600/1813 loss=0.1747 484 c
+[rurob f1] ep1 1800/1813 loss=0.1733 542 c
+[rurob f1] эпоха 1: loss=0.1727, 546 c
+[rurob f1] эпоха 1: отложенный фолд macro-F1=0.8845 Goods=0.915 Trans=0.938 Realt=0.887 Servi=0.798
+[rurob f1] ep2 200/1813 loss=0.1227 61 c
+[rurob f1] ep2 400/1813 loss=0.1060 120 c
+[rurob f1] ep2 600/1813 loss=0.1133 180 c
+[rurob f1] ep2 800/1813 loss=0.1164 239 c
+[rurob f1] ep2 1000/1813 loss=0.1220 300 c
+[rurob f1] ep2 1200/1813 loss=0.1249 365 c
+[rurob f1] ep2 1400/1813 loss=0.1253 422 c
+[rurob f1] ep2 1600/1813 loss=0.1235 479 c
+[rurob f1] ep2 1800/1813 loss=0.1240 539 c
+[rurob f1] эпоха 2: loss=0.1240, 542 c
+[rurob f1] эпоха 2: отложенный фолд macro-F1=0.8912 Goods=0.925 Trans=0.942 Realt=0.896 Servi=0.802
+фолд 1: 31.0 мин
+[rurob f2] train: 13397 диалогов, 14595 окон, токенизация 8 c
+[rurob f2] ep0 200/1825 loss=2.1504 60 c
+[rurob f2] ep0 400/1825 loss=1.2953 117 c
+[rurob f2] ep0 600/1825 loss=0.9802 177 c
+[rurob f2] ep0 800/1825 loss=0.8097 238 c
+[rurob f2] ep0 1000/1825 loss=0.7006 302 c
+[rurob f2] ep0 1200/1825 loss=0.6260 360 c
+[rurob f2] ep0 1400/1825 loss=0.5667 419 c
+[rurob f2] ep0 1600/1825 loss=0.5213 477 c
+[rurob f2] ep0 1800/1825 loss=0.4870 538 c
+[rurob f2] эпоха 0: loss=0.4836, 545 c
+[rurob f2] эпоха 0: отложенный фолд macro-F1=0.8872 Goods=0.944 Trans=0.930 Realt=0.893 Servi=0.781
+[rurob f2] ep1 200/1825 loss=0.1795 59 c
+[rurob f2] ep1 400/1825 loss=0.1785 118 c
+[rurob f2] ep1 600/1825 loss=0.1736 178 c
+[rurob f2] ep1 800/1825 loss=0.1661 237 c
+[rurob f2] ep1 1000/1825 loss=0.1692 300 c
+[rurob f2] ep1 1200/1825 loss=0.1716 358 c
+[rurob f2] ep1 1400/1825 loss=0.1698 417 c
+[rurob f2] ep1 1600/1825 loss=0.1693 476 c
+[rurob f2] ep1 1800/1825 loss=0.1677 537 c
+[rurob f2] эпоха 1: loss=0.1674, 545 c
+[rurob f2] эпоха 1: отложенный фолд macro-F1=0.8955 Goods=0.944 Trans=0.936 Realt=0.914 Servi=0.788
+[rurob f2] ep2 200/1825 loss=0.1292 60 c
+[rurob f2] ep2 400/1825 loss=0.1173 115 c
+[rurob f2] ep2 600/1825 loss=0.1223 175 c
+[rurob f2] ep2 800/1825 loss=0.1190 234 c
+[rurob f2] ep2 1000/1825 loss=0.1179 297 c
+[rurob f2] ep2 1200/1825 loss=0.1193 358 c
+[rurob f2] ep2 1400/1825 loss=0.1197 418 c
+[rurob f2] ep2 1600/1825 loss=0.1192 476 c
+[rurob f2] ep2 1800/1825 loss=0.1182 536 c
+[rurob f2] эпоха 2: loss=0.1187, 544 c
+[rurob f2] эпоха 2: отложенный фолд macro-F1=0.9051 Goods=0.945 Trans=0.937 Realt=0.922 Servi=0.817
+фолд 2: 31.1 мин
+[rurob f3] train: 13316 диалогов, 14500 окон, токенизация 8 c
+[rurob f3] ep0 200/1813 loss=2.1373 59 c
+[rurob f3] ep0 400/1813 loss=1.2856 121 c
+[rurob f3] ep0 600/1813 loss=0.9527 178 c
+[rurob f3] ep0 800/1813 loss=0.7807 239 c
+[rurob f3] ep0 1000/1813 loss=0.6641 299 c
+[rurob f3] ep0 1200/1813 loss=0.5960 359 c
+[rurob f3] ep0 1400/1813 loss=0.5426 416 c
+[rurob f3] ep0 1600/1813 loss=0.5086 476 c
+[rurob f3] ep0 1800/1813 loss=0.4736 536 c
+[rurob f3] эпоха 0: loss=0.4724, 540 c
+[rurob f3] эпоха 0: отложенный фолд macro-F1=0.8569 Goods=0.912 Trans=0.912 Realt=0.881 Servi=0.722
+[rurob f3] ep1 200/1813 loss=0.1407 55 c
+[rurob f3] ep1 400/1813 loss=0.1645 114 c
+[rurob f3] ep1 600/1813 loss=0.1672 177 c
+[rurob f3] ep1 800/1813 loss=0.1725 241 c
+[rurob f3] ep1 1000/1813 loss=0.1744 304 c
+[rurob f3] ep1 1200/1813 loss=0.1678 361 c
+[rurob f3] ep1 1400/1813 loss=0.1661 420 c
+[rurob f3] ep1 1600/1813 loss=0.1650 479 c
+[rurob f3] ep1 1800/1813 loss=0.1619 537 c
+[rurob f3] эпоха 1: loss=0.1618, 541 c
+[rurob f3] эпоха 1: отложенный фолд macro-F1=0.8706 Goods=0.925 Trans=0.922 Realt=0.905 Servi=0.731
+[rurob f3] ep2 200/1813 loss=0.1186 63 c
+[rurob f3] ep2 400/1813 loss=0.1093 122 c
+[rurob f3] ep2 600/1813 loss=0.1161 182 c
+[rurob f3] ep2 800/1813 loss=0.1184 242 c
+[rurob f3] ep2 1000/1813 loss=0.1197 303 c
+[rurob f3] ep2 1200/1813 loss=0.1179 362 c
+[rurob f3] ep2 1400/1813 loss=0.1175 420 c
+[rurob f3] ep2 1600/1813 loss=0.1136 477 c
+[rurob f3] ep2 1800/1813 loss=0.1127 538 c
+[rurob f3] эпоха 2: loss=0.1124, 541 c
+[rurob f3] эпоха 2: отложенный фолд macro-F1=0.8680 Goods=0.930 Trans=0.923 Realt=0.898 Servi=0.720
+фолд 3: 30.8 мин
+[rurob f4] train: 13378 диалогов, 14583 окон, токенизация 9 c
+[rurob f4] ep0 200/1823 loss=2.0905 58 c
+[rurob f4] ep0 400/1823 loss=1.2580 116 c
+[rurob f4] ep0 600/1823 loss=0.9375 177 c
+[rurob f4] ep0 800/1823 loss=0.7697 237 c
+[rurob f4] ep0 1000/1823 loss=0.6744 298 c
+[rurob f4] ep0 1200/1823 loss=0.6034 359 c
+[rurob f4] ep0 1400/1823 loss=0.5494 419 c
+[rurob f4] ep0 1600/1823 loss=0.5080 477 c
+[rurob f4] ep0 1800/1823 loss=0.4736 536 c
+[rurob f4] эпоха 0: loss=0.4708, 544 c
+[rurob f4] эпоха 0: отложенный фолд macro-F1=0.8755 Goods=0.924 Trans=0.937 Realt=0.888 Servi=0.753
+[rurob f4] ep1 200/1823 loss=0.1713 60 c
+[rurob f4] ep1 400/1823 loss=0.1754 118 c
+[rurob f4] ep1 600/1823 loss=0.1810 176 c
+[rurob f4] ep1 800/1823 loss=0.1786 237 c
+[rurob f4] ep1 1000/1823 loss=0.1803 299 c
+[rurob f4] ep1 1200/1823 loss=0.1774 358 c
+[rurob f4] ep1 1400/1823 loss=0.1793 414 c
+[rurob f4] ep1 1600/1823 loss=0.1772 476 c
+[rurob f4] ep1 1800/1823 loss=0.1742 537 c
+[rurob f4] эпоха 1: loss=0.1727, 545 c
+[rurob f4] эпоха 1: отложенный фолд macro-F1=0.8870 Goods=0.925 Trans=0.954 Realt=0.895 Servi=0.775
+[rurob f4] ep2 200/1823 loss=0.1149 59 c
+[rurob f4] ep2 400/1823 loss=0.1108 117 c
+[rurob f4] ep2 600/1823 loss=0.1266 180 c
+[rurob f4] ep2 800/1823 loss=0.1252 241 c
+[rurob f4] ep2 1000/1823 loss=0.1215 302 c
+[rurob f4] ep2 1200/1823 loss=0.1222 360 c
+[rurob f4] ep2 1400/1823 loss=0.1255 419 c
+[rurob f4] ep2 1600/1823 loss=0.1231 477 c
+[rurob f4] ep2 1800/1823 loss=0.1188 538 c
+[rurob f4] эпоха 2: loss=0.1187, 545 c
+[rurob f4] эпоха 2: отложенный фолд macro-F1=0.8941 Goods=0.933 Trans=0.958 Realt=0.909 Servi=0.777
+фолд 4: 31.0 мин
+rurob OOF (все)                    macro-F1=0.8835 | Goods=0.9304 Trans=0.9398 Realt=0.9044 Servi=0.7595
+rurob OOF (только val)             macro-F1=0.8860 | Goods=0.9543 Trans=0.9444 Realt=0.9062 Servi=0.7391
+пороги: {'Goods': 0.505, 'Transport': 0.445, 'Realty': 0.15, 'Services': 0.4}
+[pipeline 04:30:53] готово 02a_train_qa_rurob.ipynb за 163.2 мин
+[pipeline 04:30:53] старт 04_train_ranker.ipynb
+
+=== 2026-12-10 04:30:56 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+modern: нет (02 modern не запускался) - без неё
+llm: нет (03 не запускался) - без неё
+кандидатов: 58939 (диалогов с кандидатами 13764 из 23484), тест 7969
+потолок: правильный текст есть среди кандидатов у 0.9949 диалогов с ценой
+  lex: 178523 слов-признаков, 66908 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 95
+lgb_binary: итерации по фолдам [304, 402, 246, 239, 250]
+catboost: итерации по фолдам [452, 539, 548, 376, 680]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8835 | Goods=0.9304 Trans=0.9396 Realt=0.9050 Servi=0.7589
+только rurob (только val)          macro-F1=0.8789 | Goods=0.9543 Trans=0.9422 Realt=0.9062 Servi=0.7126
+только lex (слова вокруг суммы) (все) macro-F1=0.8057 | Goods=0.8746 Trans=0.8966 Realt=0.8218 Servi=0.6296
+только lex (слова вокруг суммы) (только val) macro-F1=0.7924 | Goods=0.8850 Trans=0.9034 Realt=0.7988 Servi=0.5825
+ранжировщик lgb_binary (все)       macro-F1=0.8905 | Goods=0.9399 Trans=0.9451 Realt=0.9079 Servi=0.7691
+ранжировщик lgb_binary (только val) macro-F1=0.8946 | Goods=0.9527 Trans=0.9436 Realt=0.9114 Servi=0.7708
+ранжировщик catboost (все)         macro-F1=0.8881 | Goods=0.9388 Trans=0.9450 Realt=0.9080 Servi=0.7604
+ранжировщик catboost (только val)  macro-F1=0.8881 | Goods=0.9477 Trans=0.9500 Realt=0.9148 Servi=0.7400
+
+веса бленда: {'lgb_binary': 0.9, 'catboost': 0.09999999999999998}
+БЛЕНД (все)                        macro-F1=0.8906 | Goods=0.9402 Trans=0.9451 Realt=0.9081 Servi=0.7690
+БЛЕНД (только val)                 macro-F1=0.8959 | Goods=0.9512 Trans=0.9449 Realt=0.9085 Servi=0.7789
+пороги: {'Goods': 0.375, 'Transport': 0.4, 'Realty': 0.52, 'Services': 0.29}
+порог по 'all' -> оценка на val    macro-F1=0.8885 | Goods=0.9512 Trans=0.9449 Realt=0.9051 Servi=0.7527
+порог по 'val' -> оценка на val    macro-F1=0.8887 | Goods=0.9463 Trans=0.9428 Realt=0.9026 Servi=0.7629
+lgb_binary: дообучен на 58939 строках, 317 итераций
+catboost: дообучен на 58939 строках, 570 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+rurob_prob             0.4030
+rurob_score            0.1796
+rurob_plaus_valrank    0.1527
+rurob_margin           0.1115
+rurob_share            0.0613
+lex_logit              0.0135
+comp_margin            0.0075
+rurob_null             0.0054
+shape_prior            0.0040
+comp_same_val          0.0033
+chat_p                 0.0032
+comp_lo_near           0.0030
+fold_rel_ref           0.0030
+comp_hi_near           0.0029
+value_log              0.0028
+msg_len                0.0025
+rel_seller_last        0.0024
+rel_seller_max         0.0022
+fold_log               0.0020
+comp_best_other        0.0020
+[pipeline 04:37:48] готово 04_train_ranker.ipynb за 6.9 мин
+[pipeline 04:37:48] старт 05_predict.ipynb
+
+=== 2026-12-10 04:37:52 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob'], OOF macro-F1 = 0.8906
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.362                 0.352               0.347
+Realty                  0.272                 0.233               0.229
+Services                0.111                 0.081               0.079
+Transport               0.532                 0.532               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 04:37:54] готово 05_predict.ipynb за 0.1 мин
+[pipeline 04:37:54] версия v2_rurob: OOF macro-F1 = 0.8906, источники = ['rurob'] -> submission/answer_v2_rurob.csv
+[pipeline 04:37:54] старт 02b_train_qa_modern.ipynb
+
+=== 2026-12-10 04:38:00 CV_MODE=kfold SMOKE=False ===
+модель modern: deepvk/RuModernBERT-base, CV_MODE=kfold
+оракул токенизации: 0.812 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+odern f0] train: 13286 диалогов, 13728 окон, токенизация 8 c
+odern f0] ep0 200/858 loss=1.2282 775 c
+odern f0] ep0 400/858 loss=0.7803 1484 c
+odern f0] ep0 600/858 loss=0.6058 2163 c
+odern f0] ep0 800/858 loss=0.5146 2959 c
+odern f0] эпоха 0: loss=0.4931, 3160 c
+odern f0] эпоха 0: отложенный фолд macro-F1=0.7634 Goods=0.840 Trans=0.787 Realt=0.831 Servi=0.595
+odern f0] ep1 200/858 loss=0.1224 734 c
+odern f0] ep1 400/858 loss=0.1339 1669 c
+odern f0] ep1 600/858 loss=0.1309 2401 c
+odern f0] ep1 800/858 loss=0.1352 3280 c
+odern f0] эпоха 1: loss=0.1331, 3443 c
+odern f0] эпоха 1: отложенный фолд macro-F1=0.7806 Goods=0.870 Trans=0.807 Realt=0.836 Servi=0.610
+odern f0] ep2 200/858 loss=0.0343 744 c
+odern f0] ep2 400/858 loss=0.0408 1489 c
+odern f0] ep2 600/858 loss=0.0439 2264 c
+odern f0] ep2 800/858 loss=0.0455 3231 c
+odern f0] эпоха 2: loss=0.0432, 3439 c
+odern f0] эпоха 2: отложенный фолд macro-F1=0.7897 Goods=0.870 Trans=0.813 Realt=0.857 Servi=0.619
+фолд 0: 191.5 мин
+odern f1] train: 13325 диалогов, 13794 окон, токенизация 8 c
+odern f1] ep0 200/863 loss=1.1693 614 c
+odern f1] ep0 400/863 loss=0.7621 1270 c
+[pipeline 13:40:20] старт 02c_train_qa_rurob2.ipynb
+
+=== 2026-12-10 13:40:32 CV_MODE=kfold SMOKE=False ===
+модель rurob2: ai-forever/ruRoberta-large, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob2 f0] train: 13306 диалогов, 14409 окон, токенизация 8 c
+[rurob2 f0] ep0 200/1802 loss=2.2489 61 c
+[rurob2 f0] ep0 400/1802 loss=1.3340 119 c
+[rurob2 f0] ep0 600/1802 loss=0.9842 176 c
+[rurob2 f0] ep0 800/1802 loss=0.8111 237 c
+[rurob2 f0] ep0 1000/1802 loss=0.7010 293 c
+[rurob2 f0] ep0 1200/1802 loss=0.6239 350 c
+[rurob2 f0] ep0 1400/1802 loss=0.5657 406 c
+[rurob2 f0] ep0 1600/1802 loss=0.5240 461 c
+[rurob2 f0] ep0 1800/1802 loss=0.4892 521 c
+[rurob2 f0] эпоха 0: loss=0.4913, 522 c
+[rurob2 f0] эпоха 0: отложенный фолд macro-F1=0.8640 Goods=0.916 Trans=0.937 Realt=0.895 Servi=0.709
+[rurob2 f0] ep1 200/1802 loss=0.1963 59 c
+[rurob2 f0] ep1 400/1802 loss=0.1790 116 c
+[rurob2 f0] ep1 600/1802 loss=0.1813 175 c
+[rurob2 f0] ep1 800/1802 loss=0.1785 232 c
+[rurob2 f0] ep1 1000/1802 loss=0.1761 289 c
+[rurob2 f0] ep1 1200/1802 loss=0.1726 345 c
+[rurob2 f0] ep1 1400/1802 loss=0.1735 404 c
+[rurob2 f0] ep1 1600/1802 loss=0.1746 462 c
+[rurob2 f0] ep1 1800/1802 loss=0.1695 519 c
+[rurob2 f0] эпоха 1: loss=0.1696, 519 c
+[rurob2 f0] эпоха 1: отложенный фолд macro-F1=0.8860 Goods=0.933 Trans=0.937 Realt=0.911 Servi=0.763
+[rurob2 f0] ep2 200/1802 loss=0.1036 58 c
+[rurob2 f0] ep2 400/1802 loss=0.1058 112 c
+[rurob2 f0] ep2 600/1802 loss=0.1162 174 c
+[rurob2 f0] ep2 800/1802 loss=0.1172 229 c
+[rurob2 f0] ep2 1000/1802 loss=0.1165 289 c
+[rurob2 f0] ep2 1200/1802 loss=0.1145 343 c
+[rurob2 f0] ep2 1400/1802 loss=0.1135 399 c
+[rurob2 f0] ep2 1600/1802 loss=0.1119 455 c
+[rurob2 f0] ep2 1800/1802 loss=0.1105 515 c
+[rurob2 f0] эпоха 2: loss=0.1106, 516 c
+[rurob2 f0] эпоха 2: отложенный фолд macro-F1=0.8886 Goods=0.926 Trans=0.945 Realt=0.906 Servi=0.777
+фолд 0: 29.9 мин
+[rurob2 f1] train: 13272 диалогов, 14445 окон, токенизация 8 c
+[rurob2 f1] ep0 200/1806 loss=2.2197 58 c
+[rurob2 f1] ep0 400/1806 loss=1.3403 115 c
+[rurob2 f1] ep0 600/1806 loss=0.9964 177 c
+[rurob2 f1] ep0 800/1806 loss=0.8135 238 c
+[rurob2 f1] ep0 1000/1806 loss=0.6973 299 c
+[rurob2 f1] ep0 1200/1806 loss=0.6191 355 c
+[rurob2 f1] ep0 1400/1806 loss=0.5630 412 c
+[rurob2 f1] ep0 1600/1806 loss=0.5195 468 c
+[rurob2 f1] ep0 1800/1806 loss=0.4885 530 c
+[rurob2 f1] эпоха 0: loss=0.4874, 531 c
+[rurob2 f1] эпоха 0: отложенный фолд macro-F1=0.8826 Goods=0.913 Trans=0.937 Realt=0.876 Servi=0.805
+[rurob2 f1] ep1 200/1806 loss=0.1686 60 c
+[rurob2 f1] ep1 400/1806 loss=0.1734 118 c
+[rurob2 f1] ep1 600/1806 loss=0.1777 176 c
+[rurob2 f1] ep1 800/1806 loss=0.1757 237 c
+[rurob2 f1] ep1 1000/1806 loss=0.1740 297 c
+[rurob2 f1] ep1 1200/1806 loss=0.1719 353 c
+[rurob2 f1] ep1 1400/1806 loss=0.1695 410 c
+[rurob2 f1] ep1 1600/1806 loss=0.1674 468 c
+[rurob2 f1] ep1 1800/1806 loss=0.1677 528 c
+[rurob2 f1] эпоха 1: loss=0.1672, 529 c
+[rurob2 f1] эпоха 1: отложенный фолд macro-F1=0.8890 Goods=0.917 Trans=0.944 Realt=0.891 Servi=0.803
+[rurob2 f1] ep2 200/1806 loss=0.1144 58 c
+[rurob2 f1] ep2 400/1806 loss=0.1226 115 c
+[rurob2 f1] ep2 600/1806 loss=0.1214 175 c
+[rurob2 f1] ep2 800/1806 loss=0.1213 235 c
+[rurob2 f1] ep2 1000/1806 loss=0.1201 291 c
+[rurob2 f1] ep2 1200/1806 loss=0.1148 348 c
+[rurob2 f1] ep2 1400/1806 loss=0.1124 405 c
+[rurob2 f1] ep2 1600/1806 loss=0.1172 463 c
+[rurob2 f1] ep2 1800/1806 loss=0.1135 527 c
+[rurob2 f1] эпоха 2: loss=0.1134, 529 c
+[rurob2 f1] эпоха 2: отложенный фолд macro-F1=0.8931 Goods=0.924 Trans=0.942 Realt=0.897 Servi=0.808
+фолд 1: 30.3 мин
+[rurob2 f2] train: 13339 диалогов, 14533 окон, токенизация 8 c
+[rurob2 f2] ep0 200/1817 loss=2.2583 62 c
+[rurob2 f2] ep0 400/1817 loss=1.3470 120 c
+[rurob2 f2] ep0 600/1817 loss=1.0007 175 c
+[rurob2 f2] ep0 800/1817 loss=0.8132 236 c
+[rurob2 f2] ep0 1000/1817 loss=0.7016 296 c
+[rurob2 f2] ep0 1200/1817 loss=0.6285 353 c
+[rurob2 f2] ep0 1400/1817 loss=0.5712 408 c
+[rurob2 f2] ep0 1600/1817 loss=0.5287 465 c
+
+=== 2026-12-10 19:41:23 CV_MODE=kfold SMOKE=False ===
+OK  ai-forever/ruRoberta-large (30 c) -> ~\.cache\huggingface\hub\models--ai-forever--ruRoberta-large\snapshots\5192d064ca6ac67c14c40e017ce41612e010f05f
+OK  Qwen/Qwen3-1.7B (151 c) -> ~\.cache\huggingface\hub\models--Qwen--Qwen3-1.7B\snapshots\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+все модели в кэше
+[pipeline 19:48:50] старт 02c_train_qa_rurob2.ipynb
+
+=== 2026-12-10 19:49:26 CV_MODE=kfold SMOKE=False ===
+модель rurob2: ai-forever/ruRoberta-large, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+фолд 0: уже посчитан
+фолд 1: уже посчитан
+[rurob2 f2] train: 13339 диалогов, 14533 окон, токенизация 8 c
+[rurob2 f2] ep0 200/1817 loss=2.2559 54 c
+[rurob2 f2] ep0 400/1817 loss=1.3448 101 c
+[rurob2 f2] ep0 600/1817 loss=0.9994 148 c
+[rurob2 f2] ep0 800/1817 loss=0.8116 196 c
+[rurob2 f2] ep0 1000/1817 loss=0.7009 244 c
+[rurob2 f2] ep0 1200/1817 loss=0.6271 291 c
+[rurob2 f2] ep0 1400/1817 loss=0.5699 339 c
+[rurob2 f2] ep0 1600/1817 loss=0.5281 388 c
+[rurob2 f2] ep0 1800/1817 loss=0.4957 438 c
+[rurob2 f2] эпоха 0: loss=0.4944, 442 c
+[rurob2 f2] эпоха 0: отложенный фолд macro-F1=0.8931 Goods=0.946 Trans=0.936 Realt=0.900 Servi=0.790
+[rurob2 f2] ep1 200/1817 loss=0.1658 50 c
+[rurob2 f2] ep1 400/1817 loss=0.1703 98 c
+[rurob2 f2] ep1 600/1817 loss=0.1714 147 c
+[rurob2 f2] ep1 800/1817 loss=0.1721 195 c
+[rurob2 f2] ep1 1000/1817 loss=0.1680 242 c
+[rurob2 f2] ep1 1200/1817 loss=0.1688 290 c
+[rurob2 f2] ep1 1400/1817 loss=0.1701 336 c
+[rurob2 f2] ep1 1600/1817 loss=0.1713 384 c
+[rurob2 f2] ep1 1800/1817 loss=0.1707 431 c
+[rurob2 f2] эпоха 1: loss=0.1700, 435 c
+[rurob2 f2] эпоха 1: отложенный фолд macro-F1=0.8968 Goods=0.947 Trans=0.936 Realt=0.916 Servi=0.787
+[rurob2 f2] ep2 200/1817 loss=0.1074 47 c
+[rurob2 f2] ep2 400/1817 loss=0.1248 96 c
+[rurob2 f2] ep2 600/1817 loss=0.1223 143 c
+[rurob2 f2] ep2 800/1817 loss=0.1247 191 c
+[rurob2 f2] ep2 1000/1817 loss=0.1267 239 c
+[rurob2 f2] ep2 1200/1817 loss=0.1255 288 c
+[rurob2 f2] ep2 1400/1817 loss=0.1226 335 c
+[rurob2 f2] ep2 1600/1817 loss=0.1217 383 c
+[rurob2 f2] ep2 1800/1817 loss=0.1230 432 c
+[rurob2 f2] эпоха 2: loss=0.1233, 436 c
+[rurob2 f2] эпоха 2: отложенный фолд macro-F1=0.8987 Goods=0.948 Trans=0.938 Realt=0.919 Servi=0.790
+фолд 2: 25.3 мин
+[rurob2 f3] train: 13279 диалогов, 14467 окон, токенизация 8 c
+[rurob2 f3] ep0 200/1809 loss=2.2000 47 c
+[rurob2 f3] ep0 400/1809 loss=1.3193 95 c
+[rurob2 f3] ep0 600/1809 loss=0.9756 143 c
+[rurob2 f3] ep0 800/1809 loss=0.8105 192 c
+[rurob2 f3] ep0 1000/1809 loss=0.7038 239 c
+[rurob2 f3] ep0 1200/1809 loss=0.6274 286 c
+[rurob2 f3] ep0 1400/1809 loss=0.5682 333 c
+[rurob2 f3] ep0 1600/1809 loss=0.5234 380 c
+[rurob2 f3] ep0 1800/1809 loss=0.4881 428 c
+[rurob2 f3] эпоха 0: loss=0.4862, 431 c
+[rurob2 f3] эпоха 0: отложенный фолд macro-F1=0.8588 Goods=0.922 Trans=0.907 Realt=0.889 Servi=0.718
+[rurob2 f3] ep1 200/1809 loss=0.1548 48 c
+[rurob2 f3] ep1 400/1809 loss=0.1517 96 c
+[rurob2 f3] ep1 600/1809 loss=0.1537 143 c
+[rurob2 f3] ep1 800/1809 loss=0.1558 192 c
+[rurob2 f3] ep1 1000/1809 loss=0.1567 240 c
+[rurob2 f3] ep1 1200/1809 loss=0.1609 287 c
+[rurob2 f3] ep1 1400/1809 loss=0.1618 334 c
+[rurob2 f3] ep1 1600/1809 loss=0.1625 382 c
+[rurob2 f3] ep1 1800/1809 loss=0.1637 430 c
+[rurob2 f3] эпоха 1: loss=0.1633, 432 c
+[rurob2 f3] эпоха 1: отложенный фолд macro-F1=0.8744 Goods=0.919 Trans=0.922 Realt=0.909 Servi=0.748
+[rurob2 f3] ep2 200/1809 loss=0.1016 48 c
+[rurob2 f3] ep2 400/1809 loss=0.0945 95 c
+[rurob2 f3] ep2 600/1809 loss=0.1177 143 c
+[rurob2 f3] ep2 800/1809 loss=0.1174 190 c
+[rurob2 f3] ep2 1000/1809 loss=0.1205 238 c
+[rurob2 f3] ep2 1200/1809 loss=0.1176 286 c
+[rurob2 f3] ep2 1400/1809 loss=0.1130 333 c
+[rurob2 f3] ep2 1600/1809 loss=0.1145 379 c
+[rurob2 f3] ep2 1800/1809 loss=0.1140 429 c
+[rurob2 f3] эпоха 2: loss=0.1143, 431 c
+[rurob2 f3] эпоха 2: отложенный фолд macro-F1=0.8711 Goods=0.926 Trans=0.928 Realt=0.911 Servi=0.719
+фолд 3: 24.9 мин
+[rurob2 f4] train: 13364 диалогов, 14561 окон, токенизация 8 c
+[rurob2 f4] ep0 200/1821 loss=2.2416 48 c
+[rurob2 f4] ep0 400/1821 loss=1.3407 96 c
+[rurob2 f4] ep0 600/1821 loss=0.9941 143 c
+[rurob2 f4] ep0 800/1821 loss=0.8112 190 c
+[rurob2 f4] ep0 1000/1821 loss=0.7016 238 c
+[rurob2 f4] ep0 1200/1821 loss=0.6272 287 c
+[rurob2 f4] ep0 1400/1821 loss=0.5688 334 c
+[rurob2 f4] ep0 1600/1821 loss=0.5279 382 c
+[rurob2 f4] ep0 1800/1821 loss=0.4941 429 c
+[rurob2 f4] эпоха 0: loss=0.4907, 434 c
+[rurob2 f4] эпоха 0: отложенный фолд macro-F1=0.8677 Goods=0.927 Trans=0.942 Realt=0.881 Servi=0.721
+[rurob2 f4] ep1 200/1821 loss=0.1839 47 c
+[rurob2 f4] ep1 400/1821 loss=0.1805 98 c
+[rurob2 f4] ep1 600/1821 loss=0.1804 147 c
+[rurob2 f4] ep1 800/1821 loss=0.1794 195 c
+[rurob2 f4] ep1 1000/1821 loss=0.1741 243 c
+[rurob2 f4] ep1 1200/1821 loss=0.1740 290 c
+[rurob2 f4] ep1 1400/1821 loss=0.1688 337 c
+[rurob2 f4] ep1 1600/1821 loss=0.1687 385 c
+[rurob2 f4] ep1 1800/1821 loss=0.1669 433 c
+[rurob2 f4] эпоха 1: loss=0.1664, 438 c
+[rurob2 f4] эпоха 1: отложенный фолд macro-F1=0.8850 Goods=0.927 Trans=0.953 Realt=0.895 Servi=0.765
+[rurob2 f4] ep2 200/1821 loss=0.1141 48 c
+[rurob2 f4] ep2 400/1821 loss=0.1285 96 c
+[rurob2 f4] ep2 600/1821 loss=0.1249 144 c
+[rurob2 f4] ep2 800/1821 loss=0.1315 192 c
+[rurob2 f4] ep2 1000/1821 loss=0.1248 239 c
+[rurob2 f4] ep2 1200/1821 loss=0.1225 286 c
+[rurob2 f4] ep2 1400/1821 loss=0.1219 334 c
+[rurob2 f4] ep2 1600/1821 loss=0.1227 382 c
+[rurob2 f4] ep2 1800/1821 loss=0.1212 430 c
+[rurob2 f4] эпоха 2: loss=0.1211, 435 c
+[rurob2 f4] эпоха 2: отложенный фолд macro-F1=0.8943 Goods=0.935 Trans=0.958 Realt=0.904 Servi=0.780
+фолд 4: 25.0 мин
+rurob2 OOF (все)                   macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+rurob2 OOF (только val)            macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+пороги: {'Goods': 0.755, 'Transport': 0.62, 'Realty': 0.47, 'Services': 0.695}
+[pipeline 21:04:48] готово 02c_train_qa_rurob2.ipynb за 76.0 мин
+[pipeline 21:04:48] старт 04_train_ranker.ipynb
+
+=== 2026-12-10 21:04:55 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+llm: нет (03 не запускался) - без неё
+rurobE: среднее ['rurob', 'rurob2']
+кандидатов: 58998 (диалогов с кандидатами 13764 из 23484), тест 7972
+потолок: правильный текст есть среди кандидатов у 0.9953 диалогов с ценой
+  lex: 178619 слов-признаков, 66970 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 115
+lgb_binary: итерации по фолдам [293, 320, 246, 206, 246]
+catboost: итерации по фолдам [490, 566, 576, 297, 366]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8838 | Goods=0.9304 Trans=0.9398 Realt=0.9057 Servi=0.7595
+только rurob (только val)          macro-F1=0.8876 | Goods=0.9543 Trans=0.9444 Realt=0.9125 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только lex (слова вокруг суммы) (все) macro-F1=0.8054 | Goods=0.8747 Trans=0.8981 Realt=0.8210 Servi=0.6279
+только lex (слова вокруг суммы) (только val) macro-F1=0.8001 | Goods=0.8850 Trans=0.9053 Realt=0.8100 Servi=0.6000
+ранжировщик lgb_binary (все)       macro-F1=0.8924 | Goods=0.9411 Trans=0.9479 Realt=0.9111 Servi=0.7695
+ранжировщик lgb_binary (только val) macro-F1=0.8898 | Goods=0.9537 Trans=0.9474 Realt=0.9187 Servi=0.7391
+ранжировщик catboost (все)         macro-F1=0.8924 | Goods=0.9415 Trans=0.9474 Realt=0.9087 Servi=0.7721
+ранжировщик catboost (только val)  macro-F1=0.8896 | Goods=0.9528 Trans=0.9531 Realt=0.9193 Servi=0.7333
+
+веса бленда: {'lgb_binary': 0.4, 'catboost': 0.6}
+БЛЕНД (все)                        macro-F1=0.8935 | Goods=0.9419 Trans=0.9479 Realt=0.9108 Servi=0.7735
+БЛЕНД (только val)                 macro-F1=0.9053 | Goods=0.9543 Trans=0.9536 Realt=0.9216 Servi=0.7917
+пороги: {'Goods': 0.375, 'Transport': 0.39, 'Realty': 0.415, 'Services': 0.248}
+порог по 'all' -> оценка на val    macro-F1=0.8860 | Goods=0.9484 Trans=0.9489 Realt=0.9216 Servi=0.7253
+порог по 'val' -> оценка на val    macro-F1=0.8867 | Goods=0.9571 Trans=0.9536 Realt=0.9108 Servi=0.7253
+lgb_binary: дообучен на 58998 строках, 288 итераций
+catboost: дообучен на 58998 строках, 504 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+rurobE_prob             0.4759
+rurobE_score            0.1248
+rurobE_plaus_valrank    0.0933
+rurob2_margin           0.0680
+mean_src_prob           0.0463
+rurobE_share            0.0348
+rurob2_score            0.0226
+rurob2_prob             0.0201
+rurob2_share            0.0151
+lex_logit               0.0094
+rurob_share             0.0079
+comp_margin             0.0072
+rurobE_margin           0.0046
+rurob_score             0.0046
+comp_lo_near            0.0031
+shape_prior             0.0028
+fold_rel_ref            0.0027
+rurob2_null             0.0027
+chat_p                  0.0024
+comp_same_val           0.0024
+[pipeline 21:11:07] готово 04_train_ranker.ipynb за 6.3 мин
+[pipeline 21:11:07] старт 05_predict.ipynb
+
+=== 2026-12-10 21:11:11 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurobE'], OOF macro-F1 = 0.8935
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.359                 0.352               0.347
+Realty                  0.283                 0.236               0.229
+Services                0.112                 0.083               0.079
+Transport               0.533                 0.532               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 21:11:14] готово 05_predict.ipynb за 0.1 мин
+[pipeline 21:11:14] версия v3_rurob_2seeds: OOF macro-F1 = 0.8935, источники = ['rurob', 'rurob2', 'rurobE'] -> submission/answer_v3_rurob_2seeds.csv
+[pipeline 21:11:14] старт 03_train_llm.ipynb
+
+=== 2026-12-10 21:11:48 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: 4348 обучающих примеров
+[pipeline 21:12:26] ОШИБКА 03_train_llm.ipynb (трейсбек свёрнут):
+    ModuleNotFoundError: No module named 'triton'
+[pipeline 21:17:08] старт 02c_train_qa_rurob2.ipynb
+
+=== 2026-12-10 21:17:15 CV_MODE=kfold SMOKE=False ===
+модель rurob2: ai-forever/ruRoberta-large, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+фолд 0: уже посчитан
+фолд 1: уже посчитан
+фолд 2: уже посчитан
+фолд 3: уже посчитан
+фолд 4: уже посчитан
+rurob2 OOF (все)                   macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+rurob2 OOF (только val)            macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+пороги: {'Goods': 0.755, 'Transport': 0.62, 'Realty': 0.47, 'Services': 0.695}
+[pipeline 21:17:23] готово 02c_train_qa_rurob2.ipynb за 0.3 мин
+[pipeline 21:17:23] старт 04_train_ranker.ipynb
+
+=== 2026-12-10 21:17:28 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+llm: нет (03 не запускался) - без неё
+rurobE: среднее ['rurob', 'rurob2']
+кандидатов: 58998 (диалогов с кандидатами 13764 из 23484), тест 7972
+потолок: правильный текст есть среди кандидатов у 0.9953 диалогов с ценой
+  lex: 178619 слов-признаков, 66970 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 115
+lgb_binary: итерации по фолдам [293, 320, 246, 206, 246]
+catboost: итерации по фолдам [490, 566, 576, 297, 366]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8838 | Goods=0.9304 Trans=0.9398 Realt=0.9057 Servi=0.7595
+только rurob (только val)          macro-F1=0.8876 | Goods=0.9543 Trans=0.9444 Realt=0.9125 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только lex (слова вокруг суммы) (все) macro-F1=0.8054 | Goods=0.8747 Trans=0.8981 Realt=0.8210 Servi=0.6279
+только lex (слова вокруг суммы) (только val) macro-F1=0.8001 | Goods=0.8850 Trans=0.9053 Realt=0.8100 Servi=0.6000
+ранжировщик lgb_binary (все)       macro-F1=0.8924 | Goods=0.9411 Trans=0.9479 Realt=0.9111 Servi=0.7695
+ранжировщик lgb_binary (только val) macro-F1=0.8898 | Goods=0.9537 Trans=0.9474 Realt=0.9187 Servi=0.7391
+ранжировщик catboost (все)         macro-F1=0.8924 | Goods=0.9415 Trans=0.9474 Realt=0.9087 Servi=0.7721
+ранжировщик catboost (только val)  macro-F1=0.8896 | Goods=0.9528 Trans=0.9531 Realt=0.9193 Servi=0.7333
+
+веса бленда: {'lgb_binary': 0.4, 'catboost': 0.6}
+БЛЕНД (все)                        macro-F1=0.8935 | Goods=0.9419 Trans=0.9479 Realt=0.9108 Servi=0.7735
+БЛЕНД (только val)                 macro-F1=0.9053 | Goods=0.9543 Trans=0.9536 Realt=0.9216 Servi=0.7917
+пороги: {'Goods': 0.375, 'Transport': 0.39, 'Realty': 0.415, 'Services': 0.248}
+порог по 'all' -> оценка на val    macro-F1=0.8860 | Goods=0.9484 Trans=0.9489 Realt=0.9216 Servi=0.7253
+порог по 'val' -> оценка на val    macro-F1=0.8867 | Goods=0.9571 Trans=0.9536 Realt=0.9108 Servi=0.7253
+lgb_binary: дообучен на 58998 строках, 288 итераций
+catboost: дообучен на 58998 строках, 504 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+rurobE_prob             0.4759
+rurobE_score            0.1248
+rurobE_plaus_valrank    0.0933
+rurob2_margin           0.0680
+mean_src_prob           0.0463
+rurobE_share            0.0348
+rurob2_score            0.0226
+rurob2_prob             0.0201
+rurob2_share            0.0151
+lex_logit               0.0094
+rurob_share             0.0079
+comp_margin             0.0072
+rurobE_margin           0.0046
+rurob_score             0.0046
+comp_lo_near            0.0031
+shape_prior             0.0028
+fold_rel_ref            0.0027
+rurob2_null             0.0027
+chat_p                  0.0024
+comp_same_val           0.0024
+[pipeline 21:23:30] готово 04_train_ranker.ipynb за 6.1 мин
+[pipeline 21:23:30] старт 05_predict.ipynb
+
+=== 2026-12-10 21:23:34 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurobE'], OOF macro-F1 = 0.8935
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.359                 0.352               0.347
+Realty                  0.283                 0.236               0.229
+Services                0.112                 0.083               0.079
+Transport               0.533                 0.532               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 21:23:36] готово 05_predict.ipynb за 0.1 мин
+[pipeline 21:23:36] версия v3_rurob_2seeds: OOF macro-F1 = 0.8935, источники = ['rurob', 'rurob2', 'rurobE'] -> submission/answer_v3_rurob_2seeds.csv
+[pipeline 21:23:36] старт 03_train_llm.ipynb
+
+=== 2026-12-10 21:23:43 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+[pipeline 21:23:58] ОШИБКА 03_train_llm.ipynb (трейсбек свёрнут):
+    ValueError: Kernels are not available. Please install a compatible version (0.19.1 <= version < 0.20.0), e.g. `pip install kernels==0.19.1`
+[pipeline 21:30:58] старт 03_train_llm.ipynb
+
+=== 2026-12-10 21:31:06 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: 4348 обучающих примеров
+[llm f0] 500/1087 loss=0.4417 342 c
+[llm f0] 1000/1087 loss=0.2628 673 c
+[llm f0] эпоха 0: loss=0.2454, 728 c
+  оценено 43234 вариантов за 2892 c
+  оценено 9803 вариантов за 704 c
+фолд 1: 6488 обучающих примеров
+[llm f1] 500/1622 loss=0.5260 344 c
+[llm f1] 1000/1622 loss=0.2930 676 c
+[llm f1] 1500/1622 loss=0.2153 1004 c
+[llm f1] эпоха 0: loss=0.2030, 1084 c
+[pipeline 01:52:13] старт 03_train_llm.ipynb
+
+=== 2026-12-11 01:52:25 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: уже посчитан
+фолд 1: адаптер загружен
+[pipeline 02:00:57] старт 03_train_llm.ipynb
+
+=== 2026-12-11 02:01:04 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: уже посчитан
+фолд 1: адаптер загружен
+[pipeline 02:09:03] старт 03_train_llm.ipynb
+
+=== 2026-12-11 02:09:11 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: уже посчитан
+фолд 1: адаптер загружен
+[pipeline 02:16:46] старт 03_train_llm.ipynb
+
+=== 2026-12-11 02:16:54 CV_MODE=kfold SMOKE=False ===
+LLM Qwen/Qwen3-1.7B, фолды [0, 1]
+фолд 0: уже посчитан
+фолд 1: адаптер загружен
+  оценено 29191 вариантов за 1190 c
+  оценено 9803 вариантов за 388 c
+LLM OOF (все)                      macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+LLM OOF (только val)               macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+[pipeline 02:43:55] готово 03_train_llm.ipynb за 27.1 мин
+[pipeline 02:43:55] старт 04_train_ranker.ipynb
+
+=== 2026-12-11 02:44:00 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+llm: есть
+rurobE: среднее ['rurob', 'rurob2']
+кандидатов: 58998 (диалогов с кандидатами 13764 из 23484), тест 7972
+потолок: правильный текст есть среди кандидатов у 0.9953 диалогов с ценой
+  lex: 178619 слов-признаков, 66970 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 124
+lgb_binary: итерации по фолдам [207, 324, 232, 210, 279]
+catboost: итерации по фолдам [332, 287, 551, 247, 233]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8838 | Goods=0.9304 Trans=0.9398 Realt=0.9057 Servi=0.7595
+только rurob (только val)          macro-F1=0.8876 | Goods=0.9543 Trans=0.9444 Realt=0.9125 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только llm (все)                   macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+только llm (только val)            macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+только lex (слова вокруг суммы) (все) macro-F1=0.8054 | Goods=0.8747 Trans=0.8981 Realt=0.8210 Servi=0.6279
+только lex (слова вокруг суммы) (только val) macro-F1=0.8001 | Goods=0.8850 Trans=0.9053 Realt=0.8100 Servi=0.6000
+ранжировщик lgb_binary (все)       macro-F1=0.9010 | Goods=0.9470 Trans=0.9536 Realt=0.9123 Servi=0.7910
+ранжировщик lgb_binary (только val) macro-F1=0.8977 | Goods=0.9634 Trans=0.9502 Realt=0.9079 Servi=0.7692
+ранжировщик catboost (все)         macro-F1=0.9008 | Goods=0.9455 Trans=0.9531 Realt=0.9142 Servi=0.7906
+ранжировщик catboost (только val)  macro-F1=0.9016 | Goods=0.9619 Trans=0.9514 Realt=0.9177 Servi=0.7755
+
+веса бленда: {'lgb_binary': 0.9, 'catboost': 0.09999999999999998}
+БЛЕНД (все)                        macro-F1=0.9019 | Goods=0.9471 Trans=0.9539 Realt=0.9128 Servi=0.7936
+БЛЕНД (только val)                 macro-F1=0.9022 | Goods=0.9634 Trans=0.9516 Realt=0.9114 Servi=0.7826
+пороги: {'Goods': 0.53, 'Transport': 0.415, 'Realty': 0.51, 'Services': 0.365}
+порог по 'all' -> оценка на val    macro-F1=0.9022 | Goods=0.9634 Trans=0.9516 Realt=0.9114 Servi=0.7826
+порог по 'val' -> оценка на val    macro-F1=0.8921 | Goods=0.9665 Trans=0.9505 Realt=0.9114 Servi=0.7400
+lgb_binary: дообучен на 58998 строках, 275 итераций
+catboost: дообучен на 58998 строках, 363 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+mean_src_prob           0.7533
+rurobE_prob             0.0694
+rurobE_score            0.0409
+llm_prob                0.0176
+llm_score               0.0144
+rurob2_prob             0.0108
+rurob2_score            0.0104
+rurobE_plaus_valrank    0.0081
+rurobE_share            0.0051
+llm_plaus_valrank       0.0051
+llm_margin              0.0032
+rurob2_null             0.0031
+comp_margin             0.0026
+lex_logit               0.0026
+rurob_score             0.0021
+shape_prior             0.0020
+fold_rel_ref            0.0020
+rurobE_null             0.0020
+msg_len                 0.0020
+value_log               0.0019
+[pipeline 02:49:54] готово 04_train_ranker.ipynb за 6.0 мин
+[pipeline 02:49:54] старт 05_predict.ipynb
+
+=== 2026-12-11 02:49:58 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurobE', 'llm'], OOF macro-F1 = 0.9019
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.346                 0.346               0.347
+Realty                  0.278                 0.231               0.229
+Services                0.102                 0.076               0.079
+Transport               0.532                 0.532               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+13302615596          170
+76483279264          270
+89758240931          370
+[pipeline 02:50:00] готово 05_predict.ipynb за 0.1 мин
+[pipeline 02:50:00] версия v4_llm: OOF macro-F1 = 0.9019, источники = ['rurob', 'rurob2', 'rurobE', 'llm'] -> submission/answer_v4_llm.csv
+
+=== 2026-12-11 03:07:35 CV_MODE=kfold SMOKE=False ===
+OK  ai-forever/ruRoberta-large (0 c) -> ~\.cache\huggingface\hub\models--ai-forever--ruRoberta-large\snapshots\5192d064ca6ac67c14c40e017ce41612e010f05f
+OK  Mathnub/ruRoberta-sberquad (45 c) -> ~\.cache\huggingface\hub\models--Mathnub--ruRoberta-sberquad\snapshots\6eb28b308e1d029e14b4b617afcb8a60ca15d1ef
+OK  Qwen/Qwen3-1.7B (0 c) -> ~\.cache\huggingface\hub\models--Qwen--Qwen3-1.7B\snapshots\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+OK  Qwen/Qwen3-4B (522 c) -> ~\.cache\huggingface\hub\models--Qwen--Qwen3-4B\snapshots\1cfa9a7208912126459214e8b04321603b3df60c
+все модели в кэше
+
+=== 2026-12-11 03:19:23 CV_MODE=kfold SMOKE=False ===
+OK  ai-forever/ruRoberta-large (0 c) -> ~\.cache\huggingface\hub\models--ai-forever--ruRoberta-large\snapshots\5192d064ca6ac67c14c40e017ce41612e010f05f
+OK  Mathnub/ruRoberta-sberquad (0 c) -> ~\.cache\huggingface\hub\models--Mathnub--ruRoberta-sberquad\snapshots\6eb28b308e1d029e14b4b617afcb8a60ca15d1ef
+OK  Qwen/Qwen3-1.7B (0 c) -> ~\.cache\huggingface\hub\models--Qwen--Qwen3-1.7B\snapshots\70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+OK  Qwen/Qwen3-4B (0 c) -> ~\.cache\huggingface\hub\models--Qwen--Qwen3-4B\snapshots\1cfa9a7208912126459214e8b04321603b3df60c
+все модели в кэше
+[pipeline 03:27:03] старт 02t_tapt.ipynb
+
+=== 2026-12-11 03:27:08 CV_MODE=kfold SMOKE=False ===
+[pipeline 03:27:11] жду окончания run_pipeline_max (проверка раз в минуту)
+{'backbone': 'ai-forever/ruRoberta-large', 'out': './artifacts/tapt/ruRoberta-large-avito', 'include_test': True, 'block': 256, 'epochs': 6, 'batch': 16, 'accum': 2, 'lr': 5e-05, 'warmup': 0.06, 'weight_decay': 0.01, 'mlm_prob': 0.15, 'grad_ckpt': True, 'optim': 'adamw8bit', 'seed': 42}
+TAPT: 11189 кусков по 256 токенов (+228 для контроля), подготовка 12 c
+  до дообучения: loss на контроле = 3.0088
+[tapt] ep0 200/700 loss=1.7787 129 c
+[tapt] ep0 400/700 loss=1.6122 308 c
+[tapt] ep0 600/700 loss=1.5339 487 c
+[tapt] эпоха 0: loss=1.5083, контроль=1.2618, 616 c
+[tapt] ep1 200/700 loss=1.3124 174 c
+[tapt] ep1 400/700 loss=1.2993 347 c
+[tapt] ep1 600/700 loss=1.2941 521 c
+[tapt] эпоха 1: loss=1.2910, контроль=1.2055, 650 c
+[tapt] ep2 200/700 loss=1.2213 175 c
+[tapt] ep2 400/700 loss=1.2290 350 c
+[tapt] ep2 600/700 loss=1.2285 525 c
+[tapt] эпоха 2: loss=1.2239, контроль=1.1596, 653 c
+[tapt] ep3 200/700 loss=1.1909 174 c
+[tapt] ep3 400/700 loss=1.1879 336 c
+[tapt] ep3 600/700 loss=1.1848 490 c
+[tapt] эпоха 3: loss=1.1814, контроль=1.1394, 608 c
+[tapt] ep4 200/700 loss=1.1423 153 c
+[tapt] ep4 400/700 loss=1.1443 306 c
+[tapt] ep4 600/700 loss=1.1454 458 c
+[tapt] эпоха 4: loss=1.1488, контроль=1.1187, 575 c
+[tapt] ep5 200/700 loss=1.1272 153 c
+[tapt] ep5 400/700 loss=1.1235 306 c
+[tapt] ep5 600/700 loss=1.1235 458 c
+[tapt] эпоха 5: loss=1.1222, контроль=1.1073, 575 c
+TAPT сохранён: ./artifacts/tapt/ruRoberta-large-avito
+[pipeline 04:30:00] готово 02t_tapt.ipynb за 63.0 мин
+[pipeline 04:30:00] старт 02d_train_qa_tapt.ipynb
+
+=== 2026-12-11 04:30:09 CV_MODE=kfold SMOKE=False ===
+модель rurob_tapt: ./artifacts/tapt/ruRoberta-large-avito, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob_tapt f0] train: 13355 диалогов, 14468 окон, токенизация 8 c
+[rurob_tapt f0] ep0 200/1809 loss=2.3394 50 c
+[rurob_tapt f0] ep0 400/1809 loss=1.4187 100 c
+[rurob_tapt f0] ep0 600/1809 loss=1.0290 147 c
+[rurob_tapt f0] ep0 800/1809 loss=0.8288 195 c
+[rurob_tapt f0] ep0 1000/1809 loss=0.7054 242 c
+[rurob_tapt f0] ep0 1200/1809 loss=0.6257 290 c
+[rurob_tapt f0] ep0 1400/1809 loss=0.5695 338 c
+[rurob_tapt f0] ep0 1600/1809 loss=0.5258 386 c
+[rurob_tapt f0] ep0 1800/1809 loss=0.4906 435 c
+[rurob_tapt f0] эпоха 0: loss=0.4890, 437 c
+[rurob_tapt f0] эпоха 0: отложенный фолд macro-F1=0.8806 Goods=0.932 Trans=0.938 Realt=0.912 Servi=0.741
+[rurob_tapt f0] ep1 200/1809 loss=0.1629 48 c
+[rurob_tapt f0] ep1 400/1809 loss=0.1604 96 c
+[rurob_tapt f0] ep1 600/1809 loss=0.1553 144 c
+[rurob_tapt f0] ep1 800/1809 loss=0.1517 191 c
+[rurob_tapt f0] ep1 1000/1809 loss=0.1565 240 c
+[rurob_tapt f0] ep1 1200/1809 loss=0.1597 289 c
+[rurob_tapt f0] ep1 1400/1809 loss=0.1572 337 c
+[rurob_tapt f0] ep1 1600/1809 loss=0.1584 385 c
+[rurob_tapt f0] ep1 1800/1809 loss=0.1586 434 c
+[rurob_tapt f0] эпоха 1: loss=0.1590, 436 c
+[rurob_tapt f0] эпоха 1: отложенный фолд macro-F1=0.8838 Goods=0.935 Trans=0.940 Realt=0.919 Servi=0.740
+[rurob_tapt f0] ep2 200/1809 loss=0.0804 47 c
+[rurob_tapt f0] ep2 400/1809 loss=0.1115 96 c
+[rurob_tapt f0] ep2 600/1809 loss=0.1083 144 c
+[rurob_tapt f0] ep2 800/1809 loss=0.1118 194 c
+[rurob_tapt f0] ep2 1000/1809 loss=0.1160 242 c
+[rurob_tapt f0] ep2 1200/1809 loss=0.1160 290 c
+[rurob_tapt f0] ep2 1400/1809 loss=0.1111 338 c
+[rurob_tapt f0] ep2 1600/1809 loss=0.1113 385 c
+[rurob_tapt f0] ep2 1800/1809 loss=0.1085 434 c
+[rurob_tapt f0] эпоха 2: loss=0.1089, 436 c
+[rurob_tapt f0] эпоха 2: отложенный фолд macro-F1=0.8908 Goods=0.936 Trans=0.949 Realt=0.923 Servi=0.755
+фолд 0: 25.2 мин
+[rurob_tapt f1] train: 13291 диалогов, 14461 окон, токенизация 8 c
+[rurob_tapt f1] ep0 200/1808 loss=2.2975 48 c
+[rurob_tapt f1] ep0 400/1808 loss=1.3994 97 c
+[rurob_tapt f1] ep0 600/1808 loss=1.0217 143 c
+[rurob_tapt f1] ep0 800/1808 loss=0.8256 190 c
+[rurob_tapt f1] ep0 1000/1808 loss=0.7030 237 c
+[rurob_tapt f1] ep0 1200/1808 loss=0.6239 284 c
+[rurob_tapt f1] ep0 1400/1808 loss=0.5653 331 c
+[rurob_tapt f1] ep0 1600/1808 loss=0.5160 378 c
+[rurob_tapt f1] ep0 1800/1808 loss=0.4811 426 c
+[rurob_tapt f1] эпоха 0: loss=0.4797, 428 c
+[rurob_tapt f1] эпоха 0: отложенный фолд macro-F1=0.8914 Goods=0.927 Trans=0.933 Realt=0.897 Servi=0.809
+[rurob_tapt f1] ep1 200/1808 loss=0.1544 47 c
+[rurob_tapt f1] ep1 400/1808 loss=0.1599 95 c
+[rurob_tapt f1] ep1 600/1808 loss=0.1675 142 c
+[rurob_tapt f1] ep1 800/1808 loss=0.1630 190 c
+[rurob_tapt f1] ep1 1000/1808 loss=0.1592 238 c
+[rurob_tapt f1] ep1 1200/1808 loss=0.1596 284 c
+[rurob_tapt f1] ep1 1400/1808 loss=0.1575 331 c
+[rurob_tapt f1] ep1 1600/1808 loss=0.1591 378 c
+[rurob_tapt f1] ep1 1800/1808 loss=0.1564 426 c
+[rurob_tapt f1] эпоха 1: loss=0.1561, 428 c
+[rurob_tapt f1] эпоха 1: отложенный фолд macro-F1=0.9022 Goods=0.932 Trans=0.941 Realt=0.909 Servi=0.827
+[rurob_tapt f1] ep2 200/1808 loss=0.1082 47 c
+[rurob_tapt f1] ep2 400/1808 loss=0.1082 94 c
+[rurob_tapt f1] ep2 600/1808 loss=0.1162 141 c
+[rurob_tapt f1] ep2 800/1808 loss=0.1115 189 c
+[rurob_tapt f1] ep2 1000/1808 loss=0.1133 236 c
+[rurob_tapt f1] ep2 1200/1808 loss=0.1158 284 c
+[rurob_tapt f1] ep2 1400/1808 loss=0.1158 330 c
+[rurob_tapt f1] ep2 1600/1808 loss=0.1132 377 c
+[rurob_tapt f1] ep2 1800/1808 loss=0.1136 425 c
+[rurob_tapt f1] эпоха 2: loss=0.1138, 427 c
+[rurob_tapt f1] эпоха 2: отложенный фолд macro-F1=0.9027 Goods=0.935 Trans=0.941 Realt=0.903 Servi=0.832
+фолд 1: 24.9 мин
+[rurob_tapt f2] train: 13351 диалогов, 14546 окон, токенизация 8 c
+[rurob_tapt f2] ep0 200/1819 loss=2.2756 48 c
+[rurob_tapt f2] ep0 400/1819 loss=1.3810 96 c
+[rurob_tapt f2] ep0 600/1819 loss=1.0052 144 c
+[rurob_tapt f2] ep0 800/1819 loss=0.8145 191 c
+[rurob_tapt f2] ep0 1000/1819 loss=0.6979 239 c
+[rurob_tapt f2] ep0 1200/1819 loss=0.6193 286 c
+[rurob_tapt f2] ep0 1400/1819 loss=0.5632 333 c
+[rurob_tapt f2] ep0 1600/1819 loss=0.5175 379 c
+[rurob_tapt f2] ep0 1800/1819 loss=0.4845 427 c
+[rurob_tapt f2] эпоха 0: loss=0.4809, 431 c
+[rurob_tapt f2] эпоха 0: отложенный фолд macro-F1=0.9052 Goods=0.954 Trans=0.938 Realt=0.910 Servi=0.819
+[rurob_tapt f2] ep1 200/1819 loss=0.1543 47 c
+[rurob_tapt f2] ep1 400/1819 loss=0.1646 94 c
+[rurob_tapt f2] ep1 600/1819 loss=0.1627 142 c
+[rurob_tapt f2] ep1 800/1819 loss=0.1635 189 c
+[rurob_tapt f2] ep1 1000/1819 loss=0.1613 237 c
+[rurob_tapt f2] ep1 1200/1819 loss=0.1601 285 c
+[rurob_tapt f2] ep1 1400/1819 loss=0.1574 332 c
+[rurob_tapt f2] ep1 1600/1819 loss=0.1551 380 c
+[rurob_tapt f2] ep1 1800/1819 loss=0.1528 427 c
+[rurob_tapt f2] эпоха 1: loss=0.1526, 432 c
+[rurob_tapt f2] эпоха 1: отложенный фолд macro-F1=0.9055 Goods=0.955 Trans=0.941 Realt=0.917 Servi=0.809
+[rurob_tapt f2] ep2 200/1819 loss=0.1013 47 c
+[rurob_tapt f2] ep2 400/1819 loss=0.0940 93 c
+[rurob_tapt f2] ep2 600/1819 loss=0.0983 140 c
+[rurob_tapt f2] ep2 800/1819 loss=0.1040 188 c
+[rurob_tapt f2] ep2 1000/1819 loss=0.1079 236 c
+[rurob_tapt f2] ep2 1200/1819 loss=0.1136 284 c
+[rurob_tapt f2] ep2 1400/1819 loss=0.1096 331 c
+[rurob_tapt f2] ep2 1600/1819 loss=0.1099 379 c
+[rurob_tapt f2] ep2 1800/1819 loss=0.1079 427 c
+[rurob_tapt f2] эпоха 2: loss=0.1079, 431 c
+[rurob_tapt f2] эпоха 2: отложенный фолд macro-F1=0.9093 Goods=0.957 Trans=0.947 Realt=0.921 Servi=0.813
+фолд 2: 24.7 мин
+[rurob_tapt f3] train: 13335 диалогов, 14525 окон, токенизация 8 c
+[rurob_tapt f3] ep0 200/1816 loss=2.2752 48 c
+[rurob_tapt f3] ep0 400/1816 loss=1.3941 96 c
+[rurob_tapt f3] ep0 600/1816 loss=1.0090 143 c
+[rurob_tapt f3] ep0 800/1816 loss=0.8096 190 c
+[rurob_tapt f3] ep0 1000/1816 loss=0.6895 237 c
+[rurob_tapt f3] ep0 1200/1816 loss=0.6099 285 c
+[rurob_tapt f3] ep0 1400/1816 loss=0.5510 332 c
+[rurob_tapt f3] ep0 1600/1816 loss=0.5050 379 c
+[rurob_tapt f3] ep0 1800/1816 loss=0.4776 427 c
+[rurob_tapt f3] эпоха 0: loss=0.4749, 431 c
+[rurob_tapt f3] эпоха 0: отложенный фолд macro-F1=0.8580 Goods=0.911 Trans=0.916 Realt=0.874 Servi=0.732
+[rurob_tapt f3] ep1 200/1816 loss=0.1294 49 c
+[rurob_tapt f3] ep1 400/1816 loss=0.1481 96 c
+[rurob_tapt f3] ep1 600/1816 loss=0.1502 143 c
+[rurob_tapt f3] ep1 800/1816 loss=0.1466 189 c
+[rurob_tapt f3] ep1 1000/1816 loss=0.1491 237 c
+[rurob_tapt f3] ep1 1200/1816 loss=0.1493 285 c
+[rurob_tapt f3] ep1 1400/1816 loss=0.1508 332 c
+[rurob_tapt f3] ep1 1600/1816 loss=0.1486 381 c
+[rurob_tapt f3] ep1 1800/1816 loss=0.1489 427 c
+[rurob_tapt f3] эпоха 1: loss=0.1486, 431 c
+[rurob_tapt f3] эпоха 1: отложенный фолд macro-F1=0.8746 Goods=0.929 Trans=0.934 Realt=0.892 Servi=0.743
+[rurob_tapt f3] ep2 200/1816 loss=0.1062 48 c
+[rurob_tapt f3] ep2 400/1816 loss=0.0947 93 c
+[rurob_tapt f3] ep2 600/1816 loss=0.0994 140 c
+[rurob_tapt f3] ep2 800/1816 loss=0.1007 189 c
+[rurob_tapt f3] ep2 1000/1816 loss=0.0972 236 c
+[rurob_tapt f3] ep2 1200/1816 loss=0.1012 284 c
+[rurob_tapt f3] ep2 1400/1816 loss=0.1013 331 c
+[rurob_tapt f3] ep2 1600/1816 loss=0.0988 378 c
+[rurob_tapt f3] ep2 1800/1816 loss=0.0997 426 c
+[rurob_tapt f3] эпоха 2: loss=0.1008, 430 c
+[rurob_tapt f3] эпоха 2: отложенный фолд macro-F1=0.8788 Goods=0.930 Trans=0.936 Realt=0.896 Servi=0.753
+фолд 3: 24.7 мин
+[rurob_tapt f4] train: 13331 диалогов, 14535 окон, токенизация 8 c
+[rurob_tapt f4] ep0 200/1817 loss=2.2999 48 c
+[rurob_tapt f4] ep0 400/1817 loss=1.3849 96 c
+[rurob_tapt f4] ep0 600/1817 loss=0.9983 143 c
+[rurob_tapt f4] ep0 800/1817 loss=0.8152 190 c
+[rurob_tapt f4] ep0 1000/1817 loss=0.7000 238 c
+[rurob_tapt f4] ep0 1200/1817 loss=0.6211 285 c
+[rurob_tapt f4] ep0 1400/1817 loss=0.5574 332 c
+[rurob_tapt f4] ep0 1600/1817 loss=0.5141 379 c
+[rurob_tapt f4] ep0 1800/1817 loss=0.4805 427 c
+[rurob_tapt f4] эпоха 0: loss=0.4783, 431 c
+[rurob_tapt f4] эпоха 0: отложенный фолд macro-F1=0.8828 Goods=0.936 Trans=0.943 Realt=0.899 Servi=0.754
+[rurob_tapt f4] ep1 200/1817 loss=0.1674 48 c
+[rurob_tapt f4] ep1 400/1817 loss=0.1597 94 c
+[rurob_tapt f4] ep1 600/1817 loss=0.1625 143 c
+[rurob_tapt f4] ep1 800/1817 loss=0.1594 190 c
+[rurob_tapt f4] ep1 1000/1817 loss=0.1563 237 c
+[rurob_tapt f4] ep1 1200/1817 loss=0.1580 285 c
+[rurob_tapt f4] ep1 1400/1817 loss=0.1579 332 c
+[rurob_tapt f4] ep1 1600/1817 loss=0.1586 381 c
+[rurob_tapt f4] ep1 1800/1817 loss=0.1577 428 c
+[rurob_tapt f4] эпоха 1: loss=0.1572, 432 c
+[rurob_tapt f4] эпоха 1: отложенный фолд macro-F1=0.8956 Goods=0.932 Trans=0.963 Realt=0.915 Servi=0.773
+[rurob_tapt f4] ep2 200/1817 loss=0.0806 46 c
+[rurob_tapt f4] ep2 400/1817 loss=0.0827 93 c
+[rurob_tapt f4] ep2 600/1817 loss=0.1069 140 c
+[rurob_tapt f4] ep2 800/1817 loss=0.1095 189 c
+[rurob_tapt f4] ep2 1000/1817 loss=0.1138 238 c
+[rurob_tapt f4] ep2 1200/1817 loss=0.1159 285 c
+[rurob_tapt f4] ep2 1400/1817 loss=0.1112 332 c
+[rurob_tapt f4] ep2 1600/1817 loss=0.1084 380 c
+[rurob_tapt f4] ep2 1800/1817 loss=0.1087 428 c
+[rurob_tapt f4] эпоха 2: loss=0.1100, 432 c
+[rurob_tapt f4] эпоха 2: отложенный фолд macro-F1=0.8990 Goods=0.942 Trans=0.957 Realt=0.919 Servi=0.778
+фолд 4: 24.7 мин
+rurob_tapt OOF (все)               macro-F1=0.8913 | Goods=0.9362 Trans=0.9443 Realt=0.9090 Servi=0.7755
+rurob_tapt OOF (только val)        macro-F1=0.8890 | Goods=0.9537 Trans=0.9470 Realt=0.8972 Servi=0.7579
+пороги: {'Goods': 0.76, 'Transport': 0.74, 'Realty': 0.025, 'Services': 0.465}
+[pipeline 06:34:27] готово 02d_train_qa_tapt.ipynb за 124.5 мин
+[pipeline 06:34:27] старт 04_train_ranker.ipynb
+
+=== 2026-12-11 06:34:36 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+rurob_tapt: есть
+rurob_sq: нет (02 rurob_sq не запускался) - без неё
+llm: есть
+llm2: нет (03 для llm2 не запускался) - без неё
+rurobE: среднее ['rurob', 'rurob2']
+spanE: среднее ['rurob', 'rurob2', 'rurob_tapt']
+кандидатов: 59035 (диалогов с кандидатами 13764 из 23484), тест 7976
+потолок: правильный текст есть среди кандидатов у 0.9955 диалогов с ценой
+  lex: 178682 слов-признаков, 67011 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 142
+lgb_binary: итерации по фолдам [250, 213, 279, 203, 271]
+catboost: итерации по фолдам [493, 570, 344, 292, 368]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8835 | Goods=0.9304 Trans=0.9398 Realt=0.9044 Servi=0.7595
+только rurob (только val)          macro-F1=0.8860 | Goods=0.9543 Trans=0.9444 Realt=0.9062 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurob_tapt (все)            macro-F1=0.8920 | Goods=0.9362 Trans=0.9443 Realt=0.9103 Servi=0.7772
+только rurob_tapt (только val)     macro-F1=0.8905 | Goods=0.9537 Trans=0.9470 Realt=0.9034 Servi=0.7579
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только spanE (все)                 macro-F1=0.8907 | Goods=0.9360 Trans=0.9434 Realt=0.9094 Servi=0.7740
+только spanE (только val)          macro-F1=0.8851 | Goods=0.9551 Trans=0.9434 Realt=0.9148 Servi=0.7273
+только llm (все)                   macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+только llm (только val)            macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+только lex (слова вокруг суммы) (все) macro-F1=0.8054 | Goods=0.8745 Trans=0.8972 Realt=0.8207 Servi=0.6293
+только lex (слова вокруг суммы) (только val) macro-F1=0.8016 | Goods=0.8871 Trans=0.9032 Realt=0.8037 Servi=0.6122
+ранжировщик lgb_binary (все)       macro-F1=0.9049 | Goods=0.9486 Trans=0.9551 Realt=0.9148 Servi=0.8012
+ранжировщик lgb_binary (только val) macro-F1=0.9005 | Goods=0.9620 Trans=0.9524 Realt=0.9167 Servi=0.7708
+ранжировщик catboost (все)         macro-F1=0.9040 | Goods=0.9499 Trans=0.9563 Realt=0.9135 Servi=0.7964
+ранжировщик catboost (только val)  macro-F1=0.8991 | Goods=0.9634 Trans=0.9537 Realt=0.9038 Servi=0.7755
+
+веса бленда: {'lgb_binary': 0.9, 'catboost': 0.09999999999999998}
+БЛЕНД (все)                        macro-F1=0.9051 | Goods=0.9492 Trans=0.9550 Realt=0.9146 Servi=0.8018
+БЛЕНД (только val)                 macro-F1=0.9193 | Goods=0.9652 Trans=0.9524 Realt=0.9167 Servi=0.8431
+пороги: {'Goods': 0.505, 'Transport': 0.52, 'Realty': 0.515, 'Services': 0.19}
+порог по 'all' -> оценка на val    macro-F1=0.9041 | Goods=0.9652 Trans=0.9508 Realt=0.9167 Servi=0.7835
+порог по 'val' -> оценка на val    macro-F1=0.9142 | Goods=0.9666 Trans=0.9495 Realt=0.9137 Servi=0.8269
+lgb_binary: дообучен на 59035 строках, 267 итераций
+catboost: дообучен на 59035 строках, 454 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+mean_src_prob               0.5562
+spanE_prob                  0.1927
+rurob_tapt_prob             0.0705
+rurob_tapt_plaus_valrank    0.0260
+llm_score                   0.0200
+spanE_score                 0.0166
+spanE_plaus_valrank         0.0164
+llm_prob                    0.0135
+rurob_tapt_score            0.0101
+rurob_tapt_share            0.0078
+rurob_tapt_margin           0.0034
+rurob_tapt_null             0.0030
+llm_margin                  0.0028
+comp_margin                 0.0021
+rurob2_score                0.0021
+lex_logit                   0.0021
+llm_plaus_valrank           0.0020
+fold_rel_ref                0.0019
+rurob2_null                 0.0017
+shape_prior                 0.0017
+[pipeline 06:41:48] готово 04_train_ranker.ipynb за 7.4 мин
+[pipeline 06:41:48] старт 05_predict.ipynb
+
+=== 2026-12-11 06:41:53 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurob_tapt', 'rurobE', 'spanE', 'llm'], OOF macro-F1 = 0.9051
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.347                 0.349               0.347
+Realty                  0.274                 0.226               0.229
+Services                0.118                 0.093               0.079
+Transport               0.523                 0.521               0.520
+цены с запятой (будут в кавычках): 33
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+13302615596          170
+76483279264          270
+89758240931          370
+[pipeline 06:41:55] готово 05_predict.ipynb за 0.1 мин
+[pipeline 06:41:55] версия v5_tapt: OOF macro-F1 = 0.9051, источники = ['rurob', 'rurob2', 'rurob_tapt', 'rurobE', 'spanE', 'llm'] -> submission/answer_v5_tapt.csv
+[pipeline 06:41:55] старт 02e_train_qa_sberquad.ipynb
+
+=== 2026-12-11 06:42:06 CV_MODE=kfold SMOKE=False ===
+модель rurob_sq: Mathnub/ruRoberta-sberquad, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob_sq f0] train: 13415 диалогов, 14534 окон, токенизация 8 c
+[rurob_sq f0] ep0 200/1817 loss=1.6400 49 c
+[rurob_sq f0] ep0 400/1817 loss=1.0314 96 c
+[rurob_sq f0] ep0 600/1817 loss=0.8137 145 c
+[rurob_sq f0] ep0 800/1817 loss=0.6920 194 c
+[rurob_sq f0] ep0 1000/1817 loss=0.6111 241 c
+[rurob_sq f0] ep0 1200/1817 loss=0.5582 289 c
+[rurob_sq f0] ep0 1400/1817 loss=0.5164 337 c
+[rurob_sq f0] ep0 1600/1817 loss=0.4851 385 c
+[rurob_sq f0] ep0 1800/1817 loss=0.4561 433 c
+[rurob_sq f0] эпоха 0: loss=0.4562, 437 c
+[rurob_sq f0] эпоха 0: отложенный фолд macro-F1=0.8568 Goods=0.916 Trans=0.920 Realt=0.881 Servi=0.711
+[rurob_sq f0] ep1 200/1817 loss=0.2127 48 c
+[rurob_sq f0] ep1 400/1817 loss=0.2264 96 c
+[rurob_sq f0] ep1 600/1817 loss=0.2185 146 c
+[rurob_sq f0] ep1 800/1817 loss=0.2146 195 c
+[rurob_sq f0] ep1 1000/1817 loss=0.2091 243 c
+[rurob_sq f0] ep1 1200/1817 loss=0.2045 292 c
+[rurob_sq f0] ep1 1400/1817 loss=0.2066 340 c
+[rurob_sq f0] ep1 1600/1817 loss=0.2067 389 c
+[rurob_sq f0] ep1 1800/1817 loss=0.2043 438 c
+[rurob_sq f0] эпоха 1: loss=0.2031, 442 c
+[rurob_sq f0] эпоха 1: отложенный фолд macro-F1=0.8712 Goods=0.916 Trans=0.944 Realt=0.903 Servi=0.723
+[rurob_sq f0] ep2 200/1817 loss=0.1470 49 c
+[rurob_sq f0] ep2 400/1817 loss=0.1554 98 c
+[rurob_sq f0] ep2 600/1817 loss=0.1561 145 c
+[rurob_sq f0] ep2 800/1817 loss=0.1629 194 c
+[rurob_sq f0] ep2 1000/1817 loss=0.1558 242 c
+[rurob_sq f0] ep2 1200/1817 loss=0.1541 290 c
+[rurob_sq f0] ep2 1400/1817 loss=0.1535 338 c
+[rurob_sq f0] ep2 1600/1817 loss=0.1549 387 c
+[rurob_sq f0] ep2 1800/1817 loss=0.1542 436 c
+[rurob_sq f0] эпоха 2: loss=0.1538, 440 c
+[rurob_sq f0] эпоха 2: отложенный фолд macro-F1=0.8765 Goods=0.917 Trans=0.942 Realt=0.901 Servi=0.745
+фолд 0: 25.4 мин
+[rurob_sq f1] train: 13326 диалогов, 14503 окон, токенизация 8 c
+[rurob_sq f1] ep0 200/1813 loss=1.6214 49 c
+[rurob_sq f1] ep0 400/1813 loss=1.0198 97 c
+[rurob_sq f1] ep0 600/1813 loss=0.8132 146 c
+[rurob_sq f1] ep0 800/1813 loss=0.6845 195 c
+[rurob_sq f1] ep0 1000/1813 loss=0.6045 244 c
+[rurob_sq f1] ep0 1200/1813 loss=0.5495 293 c
+[rurob_sq f1] ep0 1400/1813 loss=0.5110 341 c
+[rurob_sq f1] ep0 1600/1813 loss=0.4820 390 c
+[rurob_sq f1] ep0 1800/1813 loss=0.4585 439 c
+[rurob_sq f1] эпоха 0: loss=0.4559, 442 c
+[rurob_sq f1] эпоха 0: отложенный фолд macro-F1=0.8499 Goods=0.894 Trans=0.918 Realt=0.869 Servi=0.719
+[rurob_sq f1] ep1 200/1813 loss=0.2033 48 c
+[rurob_sq f1] ep1 400/1813 loss=0.2154 97 c
+[rurob_sq f1] ep1 600/1813 loss=0.2088 145 c
+[rurob_sq f1] ep1 800/1813 loss=0.2113 194 c
+[rurob_sq f1] ep1 1000/1813 loss=0.2112 243 c
+[rurob_sq f1] ep1 1200/1813 loss=0.2110 293 c
+[rurob_sq f1] ep1 1400/1813 loss=0.2096 340 c
+[rurob_sq f1] ep1 1600/1813 loss=0.2081 389 c
+[rurob_sq f1] ep1 1800/1813 loss=0.2052 438 c
+[rurob_sq f1] эпоха 1: loss=0.2048, 441 c
+[pipeline 07:24:16] ОШИБКА 02e_train_qa_sberquad.ipynb (трейсбек свёрнут):
+    HfHubHTTPError: (Amz CF ID: LAKPXRQ6dQ4FGeeFGWHl8sPHV6Kzy5qupGAz4q0OicJZykvevMstlw==)
+    429 Too Many Requests for url: https://huggingface.co/api/kernels/kernels-community/activation/tree/4f0a0db9ca95992e611290b1c22809ff9e261117/build?recursive=false&expand=false.
+[pipeline 07:25:12] run_pipeline_max остановился с ошибкой - видеокарта свободна, начинаю
+[pipeline 07:25:12] старт 03b_train_llm2.ipynb
+
+=== 2026-12-11 07:25:19 CV_MODE=kfold SMOKE=False ===
+llm2: Qwen/Qwen3-4B, 4 бита=True, фолды [0, 1]
+фолд 0: 4348 обучающих примеров
+[llm f0] 500/2174 loss=0.7965 488 c
+[llm f0] 1000/2174 loss=0.4402 969 c
+[llm f0] 1500/2174 loss=0.3176 1455 c
+[llm f0] 2000/2174 loss=0.2530 1931 c
+[llm f0] эпоха 0: loss=0.2364, 2094 c
+  оценка с кэшем диалога: расхождение со старым способом 0.0506
+[pipeline 08:02:16] ОШИБКА 03b_train_llm2.ipynb (трейсбек свёрнут):
+    OutOfMemoryError: CUDA out of memory. Tried to allocate 742.00 MiB. GPU 0 has a total capacity of 7.96 GiB of which 285.78 MiB is free. Process 13352 has 17179869184.00 GiB memory in use. Process 13896 has 17179869184.00 …
+[pipeline 18:41:56] старт 03b_train_llm2.ipynb
+
+=== 2026-12-11 18:42:37 CV_MODE=kfold SMOKE=False ===
+llm2: Qwen/Qwen3-4B, 4 бита=True, фолды [0, 1]
+фолд 0: адаптер загружен
+  оценка с кэшем диалога: расхождение со старым способом 0.0619
+  1000/8237 диалогов, 423 c
+  2000/8237 диалогов, 861 c
+  3000/8237 диалогов, 1288 c
+  4000/8237 диалогов, 1718 c
+  5000/8237 диалогов, 2156 c
+  6000/8237 диалогов, 2587 c
+  7000/8237 диалогов, 3011 c
+  8000/8237 диалогов, 3427 c
+  оценено 43234 вариантов за 3523 c
+  оценка с кэшем диалога: расхождение со старым способом 0.3468
+  1000/1948 диалогов, 418 c
+  оценено 9803 вариантов за 824 c
+фолд 1: 6488 обучающих примеров
+[llm2 f1] 500/3244 loss=0.8648 517 c
+[llm2 f1] 1000/3244 loss=0.4805 1039 c
+[llm2 f1] 1500/3244 loss=0.3393 1539 c
+[llm2 f1] 2000/3244 loss=0.2729 2062 c
+[llm2 f1] 2500/3244 loss=0.2311 2584 c
+[llm2 f1] 3000/3244 loss=0.2016 3080 c
+[llm2 f1] эпоха 0: loss=0.1895, 3300 c
+фолд 1: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.0942
+  1000/5527 диалогов, 402 c
+  2000/5527 диалогов, 803 c
+  3000/5527 диалогов, 1195 c
+  4000/5527 диалогов, 1631 c
+  5000/5527 диалогов, 2061 c
+  оценено 29191 вариантов за 2278 c
+  оценка с кэшем диалога: расхождение со старым способом 0.1838
+  1000/1948 диалогов, 421 c
+  оценено 9803 вариантов за 835 c
+llm2 OOF (все)                     macro-F1=0.8868 | Goods=0.9350 Trans=0.9389 Realt=0.8996 Servi=0.7738
+llm2 OOF (только val)              macro-F1=0.8957 | Goods=0.9472 Trans=0.9362 Realt=0.8867 Servi=0.8125
+[pipeline 21:44:40] готово 03b_train_llm2.ipynb за 182.7 мин
+[pipeline 21:44:40] старт 04_train_ranker.ipynb
+
+=== 2026-12-11 21:44:45 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+rurob_tapt: есть
+rurob_tapt2: нет (02 rurob_tapt2 не запускался) - без неё
+llm: есть
+llm2: есть
+rurobE: среднее ['rurob', 'rurob2']
+spanE: среднее ['rurob', 'rurob2', 'rurob_tapt']
+кандидатов: 59035 (диалогов с кандидатами 13764 из 23484), тест 7976
+потолок: правильный текст есть среди кандидатов у 0.9955 диалогов с ценой
+  lex: 178682 слов-признаков, 67011 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 151
+lgb_binary: итерации по фолдам [219, 277, 283, 244, 275]
+catboost: итерации по фолдам [212, 372, 461, 316, 408]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8835 | Goods=0.9304 Trans=0.9398 Realt=0.9044 Servi=0.7595
+только rurob (только val)          macro-F1=0.8860 | Goods=0.9543 Trans=0.9444 Realt=0.9062 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurob_tapt (все)            macro-F1=0.8920 | Goods=0.9362 Trans=0.9443 Realt=0.9103 Servi=0.7772
+только rurob_tapt (только val)     macro-F1=0.8905 | Goods=0.9537 Trans=0.9470 Realt=0.9034 Servi=0.7579
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только spanE (все)                 macro-F1=0.8907 | Goods=0.9360 Trans=0.9434 Realt=0.9094 Servi=0.7740
+только spanE (только val)          macro-F1=0.8851 | Goods=0.9551 Trans=0.9434 Realt=0.9148 Servi=0.7273
+только llm (все)                   macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+только llm (только val)            macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+только llm2 (все)                  macro-F1=0.8868 | Goods=0.9350 Trans=0.9389 Realt=0.8996 Servi=0.7738
+только llm2 (только val)           macro-F1=0.8957 | Goods=0.9472 Trans=0.9362 Realt=0.8867 Servi=0.8125
+только lex (слова вокруг суммы) (все) macro-F1=0.8054 | Goods=0.8745 Trans=0.8972 Realt=0.8207 Servi=0.6293
+только lex (слова вокруг суммы) (только val) macro-F1=0.8016 | Goods=0.8871 Trans=0.9032 Realt=0.8037 Servi=0.6122
+ранжировщик lgb_binary (все)       macro-F1=0.9051 | Goods=0.9518 Trans=0.9565 Realt=0.9201 Servi=0.7920
+ранжировщик lgb_binary (только val) macro-F1=0.9053 | Goods=0.9698 Trans=0.9556 Realt=0.9201 Servi=0.7755
+ранжировщик catboost (все)         macro-F1=0.9042 | Goods=0.9512 Trans=0.9561 Realt=0.9194 Servi=0.7902
+ранжировщик catboost (только val)  macro-F1=0.8936 | Goods=0.9637 Trans=0.9517 Realt=0.9119 Servi=0.7473
+
+веса бленда: {'lgb_binary': 0.8, 'catboost': 0.19999999999999996}
+БЛЕНД (все)                        macro-F1=0.9053 | Goods=0.9519 Trans=0.9565 Realt=0.9200 Servi=0.7929
+БЛЕНД (только val)                 macro-F1=0.9010 | Goods=0.9638 Trans=0.9542 Realt=0.9201 Servi=0.7660
+пороги: {'Goods': 0.385, 'Transport': 0.545, 'Realty': 0.485, 'Services': 0.4}
+порог по 'all' -> оценка на val    macro-F1=0.9002 | Goods=0.9623 Trans=0.9525 Realt=0.9201 Servi=0.7660
+порог по 'val' -> оценка на val    macro-F1=0.9052 | Goods=0.9617 Trans=0.9531 Realt=0.9061 Servi=0.8000
+lgb_binary: дообучен на 59035 строках, 285 итераций
+catboost: дообучен на 59035 строках, 389 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+mean_src_prob        0.6635
+spanE_prob           0.1236
+spanE_score          0.0406
+llm2_prob            0.0294
+llm2_score           0.0270
+rurob_tapt_prob      0.0116
+rurob_tapt_share     0.0106
+llm_prob             0.0083
+rurob_tapt_score     0.0080
+llm_score            0.0072
+llm2_margin          0.0050
+rurob_tapt_margin    0.0025
+rurob_tapt_null      0.0024
+fold_rel_ref         0.0020
+lex_logit            0.0018
+rurob2_null          0.0018
+rel_seller_last      0.0017
+value_log            0.0017
+comp_margin          0.0016
+msg_len              0.0016
+[pipeline 21:52:02] готово 04_train_ranker.ipynb за 7.4 мин
+[pipeline 21:52:02] старт 05_predict.ipynb
+
+=== 2026-12-11 21:52:07 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurob_tapt', 'rurobE', 'spanE', 'llm', 'llm2'], OOF macro-F1 = 0.9053
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.353                 0.352               0.347
+Realty                  0.278                 0.227               0.229
+Services                0.093                 0.079               0.079
+Transport               0.518                 0.517               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 21:52:09] готово 05_predict.ipynb за 0.1 мин
+[pipeline 21:52:09] версия v6_llm2: OOF macro-F1 = 0.9053, источники = ['rurob', 'rurob2', 'rurob_tapt', 'rurobE', 'spanE', 'llm', 'llm2'] -> submission/answer_v6_llm2.csv
+[pipeline 21:52:09] старт 02f_train_qa_tapt2.ipynb
+
+=== 2026-12-11 21:52:16 CV_MODE=kfold SMOKE=False ===
+модель rurob_tapt2: ./artifacts/tapt/ruRoberta-large-avito, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob_tapt2 f0] train: 13299 диалогов, 14410 окон, токенизация 8 c
+[rurob_tapt2 f0] ep0 200/1802 loss=2.2551 48 c
+[pipeline 21:54:20] старт 02f_train_qa_tapt2.ipynb
+
+=== 2026-12-11 21:54:28 CV_MODE=kfold SMOKE=False ===
+модель rurob_tapt2: ./artifacts/tapt/ruRoberta-large-avito, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob_tapt2 f0] train: 13299 диалогов, 14410 окон, токенизация 8 c
+[pipeline 00:16:59] старт 02f_train_qa_tapt2.ipynb
+
+=== 2026-12-12 00:17:08 CV_MODE=kfold SMOKE=False ===
+модель rurob_tapt2: ./artifacts/tapt/ruRoberta-large-avito, CV_MODE=kfold
+оракул токенизации: 0.994 (идеальные start/end -> точный текст; ниже ~0.99 - границы токенов не совпадают с ответами)
+[rurob_tapt2 f0] train: 13299 диалогов, 14410 окон, токенизация 8 c
+[rurob_tapt2 f0] ep0 200/1802 loss=2.2494 47 c
+[rurob_tapt2 f0] ep0 400/1802 loss=1.3721 95 c
+[rurob_tapt2 f0] ep0 600/1802 loss=1.0032 139 c
+[rurob_tapt2 f0] ep0 800/1802 loss=0.8140 185 c
+[rurob_tapt2 f0] ep0 1000/1802 loss=0.6966 229 c
+[rurob_tapt2 f0] ep0 1200/1802 loss=0.6152 273 c
+[rurob_tapt2 f0] ep0 1400/1802 loss=0.5595 319 c
+[rurob_tapt2 f0] ep0 1600/1802 loss=0.5158 363 c
+[rurob_tapt2 f0] ep0 1800/1802 loss=0.4811 408 c
+[rurob_tapt2 f0] эпоха 0: loss=0.4811, 409 c
+[rurob_tapt2 f0] эпоха 0: отложенный фолд macro-F1=0.8780 Goods=0.934 Trans=0.937 Realt=0.908 Servi=0.732
+[rurob_tapt2 f0] ep1 200/1802 loss=0.1743 46 c
+[rurob_tapt2 f0] ep1 400/1802 loss=0.1647 91 c
+[rurob_tapt2 f0] ep1 600/1802 loss=0.1617 135 c
+[rurob_tapt2 f0] ep1 800/1802 loss=0.1651 181 c
+[rurob_tapt2 f0] ep1 1000/1802 loss=0.1644 225 c
+[rurob_tapt2 f0] ep1 1200/1802 loss=0.1626 269 c
+[rurob_tapt2 f0] ep1 1400/1802 loss=0.1609 313 c
+[rurob_tapt2 f0] ep1 1600/1802 loss=0.1575 357 c
+[rurob_tapt2 f0] ep1 1800/1802 loss=0.1558 402 c
+[rurob_tapt2 f0] эпоха 1: loss=0.1559, 403 c
+[rurob_tapt2 f0] эпоха 1: отложенный фолд macro-F1=0.8854 Goods=0.936 Trans=0.943 Realt=0.923 Servi=0.740
+[rurob_tapt2 f0] ep2 200/1802 loss=0.1170 44 c
+[rurob_tapt2 f0] ep2 400/1802 loss=0.1076 89 c
+[rurob_tapt2 f0] ep2 600/1802 loss=0.0989 133 c
+[rurob_tapt2 f0] ep2 800/1802 loss=0.1058 177 c
+[rurob_tapt2 f0] ep2 1000/1802 loss=0.1097 222 c
+[rurob_tapt2 f0] ep2 1200/1802 loss=0.1063 267 c
+[rurob_tapt2 f0] ep2 1400/1802 loss=0.1107 312 c
+[rurob_tapt2 f0] ep2 1600/1802 loss=0.1090 357 c
+[rurob_tapt2 f0] ep2 1800/1802 loss=0.1074 401 c
+[rurob_tapt2 f0] эпоха 2: loss=0.1073, 402 c
+[rurob_tapt2 f0] эпоха 2: отложенный фолд macro-F1=0.8853 Goods=0.938 Trans=0.944 Realt=0.920 Servi=0.739
+фолд 0: 21.7 мин
+[rurob_tapt2 f1] train: 13276 диалогов, 14452 окон, токенизация 8 c
+[rurob_tapt2 f1] ep0 200/1807 loss=2.2546 44 c
+[rurob_tapt2 f1] ep0 400/1807 loss=1.3734 90 c
+[rurob_tapt2 f1] ep0 600/1807 loss=1.0094 135 c
+[rurob_tapt2 f1] ep0 800/1807 loss=0.8168 181 c
+[rurob_tapt2 f1] ep0 1000/1807 loss=0.6995 225 c
+[rurob_tapt2 f1] ep0 1200/1807 loss=0.6212 269 c
+[rurob_tapt2 f1] ep0 1400/1807 loss=0.5641 313 c
+[rurob_tapt2 f1] ep0 1600/1807 loss=0.5210 358 c
+[rurob_tapt2 f1] ep0 1800/1807 loss=0.4874 403 c
+[rurob_tapt2 f1] эпоха 0: loss=0.4863, 405 c
+[rurob_tapt2 f1] эпоха 0: отложенный фолд macro-F1=0.8806 Goods=0.929 Trans=0.933 Realt=0.891 Servi=0.770
+[rurob_tapt2 f1] ep1 200/1807 loss=0.1416 44 c
+[rurob_tapt2 f1] ep1 400/1807 loss=0.1543 89 c
+[rurob_tapt2 f1] ep1 600/1807 loss=0.1631 133 c
+[rurob_tapt2 f1] ep1 800/1807 loss=0.1602 179 c
+[rurob_tapt2 f1] ep1 1000/1807 loss=0.1612 223 c
+[rurob_tapt2 f1] ep1 1200/1807 loss=0.1633 269 c
+[rurob_tapt2 f1] ep1 1400/1807 loss=0.1619 313 c
+[rurob_tapt2 f1] ep1 1600/1807 loss=0.1579 358 c
+[rurob_tapt2 f1] ep1 1800/1807 loss=0.1563 404 c
+[rurob_tapt2 f1] эпоха 1: loss=0.1564, 405 c
+[rurob_tapt2 f1] эпоха 1: отложенный фолд macro-F1=0.8891 Goods=0.934 Trans=0.936 Realt=0.880 Servi=0.805
+[rurob_tapt2 f1] ep2 200/1807 loss=0.0903 44 c
+[rurob_tapt2 f1] ep2 400/1807 loss=0.1126 89 c
+[rurob_tapt2 f1] ep2 600/1807 loss=0.1041 137 c
+[rurob_tapt2 f1] ep2 800/1807 loss=0.0982 181 c
+[rurob_tapt2 f1] ep2 1000/1807 loss=0.0989 226 c
+[rurob_tapt2 f1] ep2 1200/1807 loss=0.1012 271 c
+[rurob_tapt2 f1] ep2 1400/1807 loss=0.1043 316 c
+[rurob_tapt2 f1] ep2 1600/1807 loss=0.1073 363 c
+[rurob_tapt2 f1] ep2 1800/1807 loss=0.1086 408 c
+[rurob_tapt2 f1] эпоха 2: loss=0.1088, 410 c
+[rurob_tapt2 f1] эпоха 2: отложенный фолд macro-F1=0.8953 Goods=0.935 Trans=0.942 Realt=0.896 Servi=0.808
+фолд 1: 21.9 мин
+[rurob_tapt2 f2] train: 13304 диалогов, 14503 окон, токенизация 10 c
+[rurob_tapt2 f2] ep0 200/1813 loss=2.2236 2189 c
+[rurob_tapt2 f2] ep0 400/1813 loss=1.3619 2239 c
+[rurob_tapt2 f2] ep0 600/1813 loss=1.0008 2288 c
+[rurob_tapt2 f2] ep0 800/1813 loss=0.8145 2337 c
+[rurob_tapt2 f2] ep0 1000/1813 loss=0.6967 2385 c
+[rurob_tapt2 f2] ep0 1200/1813 loss=0.6165 2432 c
+[rurob_tapt2 f2] ep0 1400/1813 loss=0.5585 2483 c
+[rurob_tapt2 f2] ep0 1600/1813 loss=0.5176 2534 c
+[rurob_tapt2 f2] ep0 1800/1813 loss=0.4820 2581 c
+[rurob_tapt2 f2] эпоха 0: loss=0.4798, 2584 c
+[rurob_tapt2 f2] эпоха 0: отложенный фолд macro-F1=0.9081 Goods=0.950 Trans=0.945 Realt=0.914 Servi=0.824
+[rurob_tapt2 f2] ep1 200/1813 loss=0.1455 49 c
+[rurob_tapt2 f2] ep1 400/1813 loss=0.1474 96 c
+[rurob_tapt2 f2] ep1 600/1813 loss=0.1529 145 c
+[rurob_tapt2 f2] ep1 800/1813 loss=0.1538 194 c
+[rurob_tapt2 f2] ep1 1000/1813 loss=0.1635 242 c
+[rurob_tapt2 f2] ep1 1200/1813 loss=0.1610 290 c
+[rurob_tapt2 f2] ep1 1400/1813 loss=0.1597 338 c
+[rurob_tapt2 f2] ep1 1600/1813 loss=0.1606 387 c
+[rurob_tapt2 f2] ep1 1800/1813 loss=0.1575 435 c
+[rurob_tapt2 f2] эпоха 1: loss=0.1572, 438 c
+[rurob_tapt2 f2] эпоха 1: отложенный фолд macro-F1=0.9078 Goods=0.953 Trans=0.943 Realt=0.919 Servi=0.816
+[rurob_tapt2 f2] ep2 200/1813 loss=0.0789 48 c
+[rurob_tapt2 f2] ep2 400/1813 loss=0.1040 96 c
+[rurob_tapt2 f2] ep2 600/1813 loss=0.1014 145 c
+[rurob_tapt2 f2] ep2 800/1813 loss=0.0961 192 c
+[rurob_tapt2 f2] ep2 1000/1813 loss=0.1016 241 c
+[rurob_tapt2 f2] ep2 1200/1813 loss=0.1060 290 c
+[rurob_tapt2 f2] ep2 1400/1813 loss=0.1065 339 c
+[rurob_tapt2 f2] ep2 1600/1813 loss=0.1100 387 c
+[rurob_tapt2 f2] ep2 1800/1813 loss=0.1107 435 c
+[rurob_tapt2 f2] эпоха 2: loss=0.1107, 438 c
+[rurob_tapt2 f2] эпоха 2: отложенный фолд macro-F1=0.9120 Goods=0.955 Trans=0.946 Realt=0.916 Servi=0.831
+фолд 2: 59.1 мин
+[rurob_tapt2 f3] train: 13321 диалогов, 14510 окон, токенизация 8 c
+[rurob_tapt2 f3] ep0 200/1814 loss=2.3003 48 c
+[rurob_tapt2 f3] ep0 400/1814 loss=1.3852 97 c
+[rurob_tapt2 f3] ep0 600/1814 loss=1.0204 146 c
+[rurob_tapt2 f3] ep0 800/1814 loss=0.8239 193 c
+[rurob_tapt2 f3] ep0 1000/1814 loss=0.7030 242 c
+[rurob_tapt2 f3] ep0 1200/1814 loss=0.6158 290 c
+[rurob_tapt2 f3] ep0 1400/1814 loss=0.5611 338 c
+[rurob_tapt2 f3] ep0 1600/1814 loss=0.5105 387 c
+[rurob_tapt2 f3] ep0 1800/1814 loss=0.4761 435 c
+[rurob_tapt2 f3] эпоха 0: loss=0.4742, 439 c
+[rurob_tapt2 f3] эпоха 0: отложенный фолд macro-F1=0.8620 Goods=0.921 Trans=0.929 Realt=0.885 Servi=0.713
+[rurob_tapt2 f3] ep1 200/1814 loss=0.1281 48 c
+[rurob_tapt2 f3] ep1 400/1814 loss=0.1530 96 c
+[rurob_tapt2 f3] ep1 600/1814 loss=0.1509 144 c
+[rurob_tapt2 f3] ep1 800/1814 loss=0.1450 193 c
+[rurob_tapt2 f3] ep1 1000/1814 loss=0.1488 242 c
+[rurob_tapt2 f3] ep1 1200/1814 loss=0.1485 290 c
+[rurob_tapt2 f3] ep1 1400/1814 loss=0.1480 338 c
+[rurob_tapt2 f3] ep1 1600/1814 loss=0.1548 386 c
+[rurob_tapt2 f3] ep1 1800/1814 loss=0.1538 435 c
+[rurob_tapt2 f3] эпоха 1: loss=0.1533, 438 c
+[rurob_tapt2 f3] эпоха 1: отложенный фолд macro-F1=0.8712 Goods=0.919 Trans=0.937 Realt=0.896 Servi=0.733
+[rurob_tapt2 f3] ep2 200/1814 loss=0.1065 48 c
+[rurob_tapt2 f3] ep2 400/1814 loss=0.0929 96 c
+[rurob_tapt2 f3] ep2 600/1814 loss=0.0998 144 c
+[rurob_tapt2 f3] ep2 800/1814 loss=0.0923 192 c
+[rurob_tapt2 f3] ep2 1000/1814 loss=0.0965 240 c
+[rurob_tapt2 f3] ep2 1200/1814 loss=0.0972 289 c
+[rurob_tapt2 f3] ep2 1400/1814 loss=0.0988 338 c
+[rurob_tapt2 f3] ep2 1600/1814 loss=0.1005 386 c
+[rurob_tapt2 f3] ep2 1800/1814 loss=0.1007 434 c
+[rurob_tapt2 f3] эпоха 2: loss=0.1005, 438 c
+[rurob_tapt2 f3] эпоха 2: отложенный фолд macro-F1=0.8770 Goods=0.924 Trans=0.940 Realt=0.904 Servi=0.740
+фолд 3: 23.2 мин
+[rurob_tapt2 f4] train: 13346 диалогов, 14551 окон, токенизация 8 c
+[rurob_tapt2 f4] ep0 200/1819 loss=2.2655 48 c
+[rurob_tapt2 f4] ep0 400/1819 loss=1.3758 96 c
+[rurob_tapt2 f4] ep0 600/1819 loss=1.0012 145 c
+[rurob_tapt2 f4] ep0 800/1819 loss=0.8144 194 c
+[rurob_tapt2 f4] ep0 1000/1819 loss=0.6971 244 c
+[rurob_tapt2 f4] ep0 1200/1819 loss=0.6198 292 c
+[rurob_tapt2 f4] ep0 1400/1819 loss=0.5606 341 c
+[rurob_tapt2 f4] ep0 1600/1819 loss=0.5168 391 c
+[rurob_tapt2 f4] ep0 1800/1819 loss=0.4815 440 c
+[rurob_tapt2 f4] эпоха 0: loss=0.4795, 445 c
+[rurob_tapt2 f4] эпоха 0: отложенный фолд macro-F1=0.8914 Goods=0.932 Trans=0.949 Realt=0.911 Servi=0.773
+[rurob_tapt2 f4] ep1 200/1819 loss=0.1454 49 c
+[rurob_tapt2 f4] ep1 400/1819 loss=0.1486 98 c
+[rurob_tapt2 f4] ep1 600/1819 loss=0.1569 145 c
+[rurob_tapt2 f4] ep1 800/1819 loss=0.1601 196 c
+[rurob_tapt2 f4] ep1 1000/1819 loss=0.1548 246 c
+[rurob_tapt2 f4] ep1 1200/1819 loss=0.1569 295 c
+[rurob_tapt2 f4] ep1 1400/1819 loss=0.1522 343 c
+[rurob_tapt2 f4] ep1 1600/1819 loss=0.1556 393 c
+[rurob_tapt2 f4] ep1 1800/1819 loss=0.1557 442 c
+[rurob_tapt2 f4] эпоха 1: loss=0.1558, 447 c
+[rurob_tapt2 f4] эпоха 1: отложенный фолд macro-F1=0.8976 Goods=0.937 Trans=0.952 Realt=0.910 Servi=0.792
+[rurob_tapt2 f4] ep2 200/1819 loss=0.0869 48 c
+[rurob_tapt2 f4] ep2 400/1819 loss=0.0934 98 c
+[rurob_tapt2 f4] ep2 600/1819 loss=0.0989 147 c
+[rurob_tapt2 f4] ep2 800/1819 loss=0.0973 196 c
+[rurob_tapt2 f4] ep2 1000/1819 loss=0.1014 245 c
+[rurob_tapt2 f4] ep2 1200/1819 loss=0.1002 294 c
+[rurob_tapt2 f4] ep2 1400/1819 loss=0.0998 344 c
+[rurob_tapt2 f4] ep2 1600/1819 loss=0.1066 394 c
+[rurob_tapt2 f4] ep2 1800/1819 loss=0.1065 444 c
+[rurob_tapt2 f4] эпоха 2: loss=0.1063, 448 c
+[rurob_tapt2 f4] эпоха 2: отложенный фолд macro-F1=0.8960 Goods=0.941 Trans=0.954 Realt=0.916 Servi=0.772
+фолд 4: 23.6 мин
+rurob_tapt2 OOF (все)              macro-F1=0.8911 | Goods=0.9369 Trans=0.9449 Realt=0.9074 Servi=0.7753
+rurob_tapt2 OOF (только val)       macro-F1=0.8899 | Goods=0.9486 Trans=0.9461 Realt=0.9022 Servi=0.7629
+пороги: {'Goods': 0.905, 'Transport': 0.525, 'Realty': 0.525, 'Services': 0.17}
+[pipeline 02:46:53] готово 02f_train_qa_tapt2.ipynb за 149.9 мин
+[pipeline 02:46:54] старт 04_train_ranker.ipynb
+
+=== 2026-12-12 02:47:00 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+rurob_tapt: есть
+rurob_tapt2: есть
+llm: есть
+llm2: есть
+rurobE: среднее ['rurob', 'rurob2']
+taptE: среднее ['rurob_tapt', 'rurob_tapt2']
+spanE: среднее ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2']
+кандидатов: 59066 (диалогов с кандидатами 13764 из 23484), тест 7984
+потолок: правильный текст есть среди кандидатов у 0.9955 диалогов с ценой
+  lex: 178740 слов-признаков, 67050 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 169
+lgb_binary: итерации по фолдам [226, 322, 228, 211, 280]
+catboost: итерации по фолдам [237, 263, 401, 303, 571]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8837 | Goods=0.9304 Trans=0.9398 Realt=0.9050 Servi=0.7595
+только rurob (только val)          macro-F1=0.8860 | Goods=0.9543 Trans=0.9444 Realt=0.9062 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurob_tapt (все)            macro-F1=0.8917 | Goods=0.9362 Trans=0.9443 Realt=0.9090 Servi=0.7772
+только rurob_tapt (только val)     macro-F1=0.8890 | Goods=0.9537 Trans=0.9470 Realt=0.8972 Servi=0.7579
+только rurob_tapt2 (все)           macro-F1=0.8907 | Goods=0.9369 Trans=0.9449 Realt=0.9074 Servi=0.7737
+только rurob_tapt2 (только val)    macro-F1=0.8899 | Goods=0.9486 Trans=0.9461 Realt=0.9022 Servi=0.7629
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только taptE (все)                 macro-F1=0.8920 | Goods=0.9375 Trans=0.9458 Realt=0.9078 Servi=0.7768
+только taptE (только val)          macro-F1=0.8958 | Goods=0.9573 Trans=0.9463 Realt=0.9038 Servi=0.7755
+только spanE (все)                 macro-F1=0.8918 | Goods=0.9362 Trans=0.9451 Realt=0.9100 Servi=0.7758
+только spanE (только val)          macro-F1=0.8903 | Goods=0.9518 Trans=0.9452 Realt=0.9091 Servi=0.7551
+только llm (все)                   macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+только llm (только val)            macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+только llm2 (все)                  macro-F1=0.8868 | Goods=0.9350 Trans=0.9389 Realt=0.8996 Servi=0.7738
+только llm2 (только val)           macro-F1=0.8957 | Goods=0.9472 Trans=0.9362 Realt=0.8867 Servi=0.8125
+только lex (слова вокруг суммы) (все) macro-F1=0.8049 | Goods=0.8739 Trans=0.8968 Realt=0.8197 Servi=0.6293
+только lex (слова вокруг суммы) (только val) macro-F1=0.8028 | Goods=0.8858 Trans=0.9034 Realt=0.8100 Servi=0.6122
+ранжировщик lgb_binary (все)       macro-F1=0.9045 | Goods=0.9534 Trans=0.9557 Realt=0.9164 Servi=0.7923
+ранжировщик lgb_binary (только val) macro-F1=0.9066 | Goods=0.9637 Trans=0.9535 Realt=0.9132 Servi=0.7959
+ранжировщик catboost (все)         macro-F1=0.9039 | Goods=0.9539 Trans=0.9550 Realt=0.9175 Servi=0.7894
+ранжировщик catboost (только val)  macro-F1=0.9034 | Goods=0.9653 Trans=0.9500 Realt=0.9026 Servi=0.7959
+
+веса бленда: {'lgb_binary': 0.4, 'catboost': 0.6}
+БЛЕНД (все)                        macro-F1=0.9055 | Goods=0.9560 Trans=0.9552 Realt=0.9191 Servi=0.7919
+БЛЕНД (только val)                 macro-F1=0.9049 | Goods=0.9653 Trans=0.9501 Realt=0.9161 Servi=0.7879
+пороги: {'Goods': 0.37, 'Transport': 0.395, 'Realty': 0.47, 'Services': 0.23}
+порог по 'all' -> оценка на val    macro-F1=0.8943 | Goods=0.9638 Trans=0.9501 Realt=0.9161 Servi=0.7473
+порог по 'val' -> оценка на val    macro-F1=0.9014 | Goods=0.9608 Trans=0.9502 Realt=0.9062 Servi=0.7885
+lgb_binary: дообучен на 59066 строках, 278 итераций
+catboost: дообучен на 59066 строках, 390 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+mean_src_prob          0.6769
+spanE_prob             0.1172
+taptE_prob             0.0369
+llm2_prob              0.0338
+taptE_score            0.0173
+llm2_score             0.0156
+taptE_plaus_valrank    0.0085
+rurob_tapt_share       0.0067
+llm2_margin            0.0057
+rurob_tapt_score       0.0043
+llm_score              0.0039
+taptE_share            0.0025
+llm_plaus_valrank      0.0022
+spanE_score            0.0021
+comp_margin            0.0020
+fold_rel_ref           0.0018
+llm_prob               0.0018
+msg_len                0.0016
+rurob_tapt2_score      0.0016
+shape_prior            0.0016
+[pipeline 02:54:31] готово 04_train_ranker.ipynb за 7.6 мин
+[pipeline 02:54:31] старт 05_predict.ipynb
+
+=== 2026-12-12 02:54:35 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2', 'rurobE', 'taptE', 'spanE', 'llm', 'llm2'], OOF macro-F1 = 0.9055
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.355                 0.351               0.347
+Realty                  0.278                 0.223               0.229
+Services                0.107                 0.088               0.079
+Transport               0.534                 0.529               0.520
+цены с запятой (будут в кавычках): 32
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+13302615596          170
+76483279264          270
+89758240931          370
+[pipeline 02:54:37] готово 05_predict.ipynb за 0.1 мин
+[pipeline 02:54:37] версия v7_tapt2: OOF macro-F1 = 0.9055, источники = ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2', 'rurobE', 'taptE', 'spanE', 'llm', 'llm2'] -> submission/answer_v7_tapt2.csv
+[pipeline 02:54:38] старт 06_analyze_errors.ipynb
+
+=== 2026-12-12 02:54:42 CV_MODE=kfold SMOKE=False ===
+vertical                              Goods  Realty  Services  Transport    All
+cat
+верная цена                            2149    1369       525       3564   7607
+верный NONE                            3579    3685      4186       3610  15060
+лишняя цена                              67      61       150        107    385
+неверная: выбрана меньшая сумма          17       7        19         34     77
+неверная: другая сумма                   13      14        14         31     72
+неверная: нет в кандидатах                4       6         6          7     23
+неверная: та же сумма, другой формат     10      26         6         18     60
+пропуск: кандидат не первый               7      23         7         13     50
+пропуск: нет в кандидатах                 4       1         3          5     13
+пропуск: ниже порога                     32      50        26         29    137
+All                                    5882    5242      4942       7418  23484
+
+F1, если исправить категорию (при прочих равных):
+vertical                               Goods  Transport  Realty  Services
+F1                                    0.9560     0.9552  0.9191    0.7919
+лишняя цена                           0.0145     0.0139  0.0192    0.1010
+неверная: выбрана меньшая сумма       0.0076     0.0091  0.0047    0.0287
+неверная: другая сумма                0.0058     0.0083  0.0094    0.0211
+неверная: нет в кандидатах            0.0018     0.0019  0.0040    0.0090
+неверная: та же сумма, другой формат  0.0044     0.0048  0.0175    0.0090
+пропуск: кандидат не первый           0.0016     0.0018  0.0083    0.0063
+пропуск: нет в кандидатах             0.0009     0.0007  0.0004    0.0027
+пропуск: ниже порога                  0.0074     0.0040  0.0178    0.0232
+
+доля ошибок по длине диалога:
+              mean  size
+n_msgs_bin
+(0, 2]      0.015  6034
+(2, 4]      0.021  6624
+(4, 8]      0.033  5359
+(8, 16]     0.055  3522
+(16, 1000]  0.113  1945
+
+=== лишняя цена ===
+[Services] эталон='NONE' ответ='380' p=0.61
+[Services] эталон='NONE' ответ='5000' p=0.85
+[Goods] эталон='NONE' ответ='1000' p=0.54
+[Services] эталон='NONE' ответ='50' p=0.74
+[Realty] эталон='NONE' ответ='35' p=0.96
+
+=== неверная: выбрана меньшая сумма ===
+[Services] эталон='18к' ответ='15к' p=0.46
+[Goods] эталон='2500' ответ='2,5' p=0.70
+[Transport] эталон='3 млн' ответ='3.5' p=0.58
+[Transport] эталон='245000' ответ='320' p=0.93
+[Transport] эталон='800' ответ='600' p=0.94
+
+=== неверная: другая сумма ===
+[Transport] эталон='100' ответ='105' p=0.79
+[Services] эталон='115' ответ='140к' p=0.30
+[Services] эталон='12' ответ='3500' p=0.56
+[Transport] эталон='320' ответ='320 т' p=0.77
+[Realty] эталон='1000 в месяц' ответ='60 тр' p=0.55
+
+=== неверная: нет в кандидатах ===
+[Transport] эталон='2500\x1d' ответ='2500' p=0.87
+[Goods] эталон='1000' ответ='тысячу' p=0.99
+[Realty] эталон='4.4' ответ='4' p=0.64
+[Transport] эталон='лям чик' ответ='лям' p=0.69
+[Services] эталон='500 тыс' ответ='500тыс' p=0.55
+
+=== неверная: та же сумма, другой формат ===
+[Realty] эталон='один миллион восемьсот руб' ответ='один миллион восемьсот руб.' p=0.71
+[Realty] эталон='10000000₽' ответ='10000000 ₽' p=0.55
+[Realty] эталон='1.5 млн руб' ответ='1,5 млн' p=0.66
+[Realty] эталон='75.000/месяц' ответ='75.000' p=0.82
+[Realty] эталон='3 млн.' ответ='3 млн' p=0.83
+
+=== пропуск: кандидат не первый ===
+[Transport] эталон='250 ҳазор' ответ='NONE' p=0.30
+[Realty] эталон='4.9' ответ='NONE' p=0.35
+[Realty] эталон='10:000 тр' ответ='NONE' p=0.27
+[Services] эталон='30к' ответ='NONE' p=0.17
+[Realty] эталон='25тыс' ответ='NONE' p=0.25
+
+=== пропуск: нет в кандидатах ===
+[Goods] эталон='тыс' ответ='NONE' p=0.00
+[Services] эталон='5' ответ='NONE' p=0.00
+[Realty] эталон='1 000 000' ответ='NONE' p=0.38
+[Goods] эталон='2' ответ='NONE' p=0.00
+[Transport] эталон='750000 тысяч рубль в рубль' ответ='NONE' p=0.36
+
+=== пропуск: ниже порога ===
+[Realty] эталон='65000' ответ='NONE' p=0.16
+[Services] эталон='270' ответ='NONE' p=0.13
+[Goods] эталон='700р' ответ='NONE' p=0.06
+[Realty] эталон='20' ответ='NONE' p=0.08
+[Services] эталон='2800' ответ='NONE' p=0.18
+
+817 ошибок -> ./artifacts/work/misses.csv (не коммитить)
+[pipeline 02:54:45] готово 06_analyze_errors.ipynb за 0.1 мин
+[pipeline 02:54:45] конвейер final завершён
+[pipeline 03:50:33] старт 03c_train_llm5.ipynb
+
+=== 2026-12-12 03:51:08 CV_MODE=kfold SMOKE=False ===
+llm5: Qwen/Qwen3-1.7B, 4 бита=False, фолды [0, 1, 2, 3, 4]
+фолд 0: 8669 обучающих примеров
+[llm5 f0] 500/2168 loss=0.5914 328 c
+[llm5 f0] 1000/2168 loss=0.3369 667 c
+[llm5 f0] 1500/2168 loss=0.2461 996 c
+[llm5 f0] 2000/2168 loss=0.1986 1327 c
+[llm5 f0] эпоха 0: loss=0.1868, 1438 c
+фолд 0: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.1249
+  1000/2771 диалогов, 297 c
+  2000/2771 диалогов, 592 c
+  оценено 14616 вариантов за 811 c
+  оценка с кэшем диалога: расхождение со старым способом 0.1250
+  1000/1948 диалогов, 281 c
+  оценено 9803 вариантов за 557 c
+фолд 1: 8683 обучающих примеров
+[llm5 f1] 500/2171 loss=0.5833 330 c
+[llm5 f1] 1000/2171 loss=0.3311 658 c
+[llm5 f1] 1500/2171 loss=0.2425 997 c
+[llm5 f1] 2000/2171 loss=0.1968 1320 c
+[llm5 f1] эпоха 0: loss=0.1854, 1431 c
+фолд 1: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.1137
+  1000/2789 диалогов, 283 c
+  2000/2789 диалогов, 562 c
+  оценено 14811 вариантов за 782 c
+  оценка с кэшем диалога: расхождение со старым способом 0.0669
+  1000/1948 диалогов, 278 c
+  оценено 9803 вариантов за 554 c
+фолд 2: 8712 обучающих примеров
+[llm5 f2] 500/2178 loss=0.6400 323 c
+[llm5 f2] 1000/2178 loss=0.3567 645 c
+[llm5 f2] 1500/2178 loss=0.2644 982 c
+[llm5 f2] 2000/2178 loss=0.2133 1316 c
+[llm5 f2] эпоха 0: loss=0.2009, 1434 c
+фолд 2: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.0311
+  1000/2730 диалогов, 286 c
+  2000/2730 диалогов, 570 c
+  оценено 14318 вариантов за 779 c
+  оценка с кэшем диалога: расхождение со старым способом 0.1250
+  1000/1948 диалогов, 279 c
+  оценено 9803 вариантов за 550 c
+фолд 3: 8745 обучающих примеров
+[llm5 f3] 500/2187 loss=0.6020 333 c
+[llm5 f3] 1000/2187 loss=0.3397 660 c
+[llm5 f3] 1500/2187 loss=0.2474 995 c
+[llm5 f3] 2000/2187 loss=0.1982 1329 c
+[llm5 f3] эпоха 0: loss=0.1856, 1454 c
+фолд 3: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.0577
+  1000/2738 диалогов, 297 c
+  2000/2738 диалогов, 588 c
+  оценено 14380 вариантов за 801 c
+  оценка с кэшем диалога: расхождение со старым способом 0.1263
+  1000/1948 диалогов, 292 c
+  оценено 9803 вариантов за 570 c
+фолд 4: 8721 обучающих примеров
+[llm5 f4] 500/2181 loss=0.5990 332 c
+[llm5 f4] 1000/2181 loss=0.3387 674 c
+[llm5 f4] 1500/2181 loss=0.2484 1016 c
+[llm5 f4] 2000/2181 loss=0.2004 1356 c
+[llm5 f4] эпоха 0: loss=0.1882, 1479 c
+фолд 4: адаптер сохранён и загружен для оценки
+  оценка с кэшем диалога: расхождение со старым способом 0.1828
+  1000/2736 диалогов, 283 c
+  2000/2736 диалогов, 581 c
+  оценено 14300 вариантов за 787 c
+  оценка с кэшем диалога: расхождение со старым способом 0.1262
+  1000/1948 диалогов, 280 c
+  оценено 9803 вариантов за 560 c
+llm5 OOF (все)                     macro-F1=0.8836 | Goods=0.9344 Trans=0.9414 Realt=0.8941 Servi=0.7644
+llm5 OOF (только val)              macro-F1=0.8934 | Goods=0.9459 Trans=0.9388 Realt=0.8932 Servi=0.7959
+[pipeline 07:48:53] готово 03c_train_llm5.ipynb за 238.3 мин
+[pipeline 07:48:53] старт 04_train_ranker.ipynb
+
+=== 2026-12-12 07:48:59 CV_MODE=kfold SMOKE=False ===
+rurob: есть
+rurob2: есть
+rurob_tapt: есть
+rurob_tapt2: есть
+llm: есть
+llm2: есть
+llm5: есть
+rurobE: среднее ['rurob', 'rurob2']
+taptE: среднее ['rurob_tapt', 'rurob_tapt2']
+spanE: среднее ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2']
+кандидатов: 59066 (диалогов с кандидатами 13764 из 23484), тест 7984
+потолок: правильный текст есть среди кандидатов у 0.9955 диалогов с ценой
+  lex: 178740 слов-признаков, 67050 кандидатов
+  chat_p: ROC-AUC вне фолда = 0.9824
+признаков: 178
+lgb_binary: итерации по фолдам [199, 233, 244, 217, 278]
+catboost: итерации по фолдам [209, 626, 553, 298, 381]
+
+--- отдельные модели (OOF) ---
+только rurob (все)                 macro-F1=0.8837 | Goods=0.9304 Trans=0.9398 Realt=0.9050 Servi=0.7595
+только rurob (только val)          macro-F1=0.8860 | Goods=0.9543 Trans=0.9444 Realt=0.9062 Servi=0.7391
+только rurob2 (все)                macro-F1=0.8847 | Goods=0.9286 Trans=0.9416 Realt=0.9041 Servi=0.7647
+только rurob2 (только val)         macro-F1=0.8753 | Goods=0.9453 Trans=0.9420 Realt=0.9091 Servi=0.7045
+только rurob_tapt (все)            macro-F1=0.8917 | Goods=0.9362 Trans=0.9443 Realt=0.9090 Servi=0.7772
+только rurob_tapt (только val)     macro-F1=0.8890 | Goods=0.9537 Trans=0.9470 Realt=0.8972 Servi=0.7579
+только rurob_tapt2 (все)           macro-F1=0.8907 | Goods=0.9369 Trans=0.9449 Realt=0.9074 Servi=0.7737
+только rurob_tapt2 (только val)    macro-F1=0.8899 | Goods=0.9486 Trans=0.9461 Realt=0.9022 Servi=0.7629
+только rurobE (все)                macro-F1=0.8869 | Goods=0.9306 Trans=0.9409 Realt=0.9047 Servi=0.7715
+только rurobE (только val)         macro-F1=0.8863 | Goods=0.9539 Trans=0.9414 Realt=0.9108 Servi=0.7391
+только taptE (все)                 macro-F1=0.8920 | Goods=0.9375 Trans=0.9458 Realt=0.9078 Servi=0.7768
+только taptE (только val)          macro-F1=0.8958 | Goods=0.9573 Trans=0.9463 Realt=0.9038 Servi=0.7755
+только spanE (все)                 macro-F1=0.8918 | Goods=0.9362 Trans=0.9451 Realt=0.9100 Servi=0.7758
+только spanE (только val)          macro-F1=0.8903 | Goods=0.9518 Trans=0.9452 Realt=0.9091 Servi=0.7551
+только llm (все)                   macro-F1=0.8807 | Goods=0.9293 Trans=0.9384 Realt=0.8945 Servi=0.7605
+только llm (только val)            macro-F1=0.8973 | Goods=0.9459 Trans=0.9361 Realt=0.8946 Servi=0.8125
+только llm2 (все)                  macro-F1=0.8868 | Goods=0.9350 Trans=0.9389 Realt=0.8996 Servi=0.7738
+только llm2 (только val)           macro-F1=0.8957 | Goods=0.9472 Trans=0.9362 Realt=0.8867 Servi=0.8125
+только llm5 (все)                  macro-F1=0.8836 | Goods=0.9344 Trans=0.9414 Realt=0.8941 Servi=0.7644
+только llm5 (только val)           macro-F1=0.8934 | Goods=0.9459 Trans=0.9388 Realt=0.8932 Servi=0.7959
+только lex (слова вокруг суммы) (все) macro-F1=0.8049 | Goods=0.8739 Trans=0.8968 Realt=0.8197 Servi=0.6293
+только lex (слова вокруг суммы) (только val) macro-F1=0.8028 | Goods=0.8858 Trans=0.9034 Realt=0.8100 Servi=0.6122
+ранжировщик lgb_binary (все)       macro-F1=0.9057 | Goods=0.9515 Trans=0.9554 Realt=0.9164 Servi=0.7994
+ранжировщик lgb_binary (только val) macro-F1=0.9092 | Goods=0.9665 Trans=0.9499 Realt=0.9161 Servi=0.8041
+ранжировщик catboost (все)         macro-F1=0.9052 | Goods=0.9519 Trans=0.9556 Realt=0.9190 Servi=0.7943
+ранжировщик catboost (только val)  macro-F1=0.8945 | Goods=0.9540 Trans=0.9508 Realt=0.9177 Servi=0.7556
+
+веса бленда: {'lgb_binary': 0.8, 'catboost': 0.19999999999999996}
+БЛЕНД (все)                        macro-F1=0.9061 | Goods=0.9521 Trans=0.9555 Realt=0.9180 Servi=0.7988
+БЛЕНД (только val)                 macro-F1=0.9103 | Goods=0.9621 Trans=0.9512 Realt=0.9196 Servi=0.8081
+пороги: {'Goods': 0.39, 'Transport': 0.492, 'Realty': 0.48, 'Services': 0.29}
+порог по 'all' -> оценка на val    macro-F1=0.8973 | Goods=0.9591 Trans=0.9496 Realt=0.9196 Servi=0.7609
+порог по 'val' -> оценка на val    macro-F1=0.9096 | Goods=0.9590 Trans=0.9501 Realt=0.9137 Servi=0.8155
+lgb_binary: дообучен на 59066 строках, 257 итераций
+catboost: дообучен на 59066 строках, 454 итераций
+сохранено: ./artifacts/work/ranker, ./artifacts/work/test_features.parquet
+mean_src_prob        0.6232
+spanE_prob           0.1243
+spanE_score          0.0457
+taptE_prob           0.0390
+llm2_prob            0.0282
+llm2_score           0.0196
+taptE_score          0.0164
+llm5_prob            0.0134
+llm5_score           0.0060
+rurob_tapt_share     0.0059
+llm2_margin          0.0056
+rurob_tapt_score     0.0040
+llm_score            0.0034
+taptE_share          0.0022
+msg_len              0.0017
+rurob_tapt_prob      0.0017
+rurob_tapt2_null     0.0016
+shape_prior          0.0016
+fold_rel_ref         0.0015
+rurob_tapt2_score    0.0015
+[pipeline 07:57:24] готово 04_train_ranker.ipynb за 8.5 мин
+[pipeline 07:57:24] старт 05_predict.ipynb
+
+=== 2026-12-12 07:57:28 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2', 'rurobE', 'taptE', 'spanE', 'llm', 'llm2', 'llm5'], OOF macro-F1 = 0.9061
+OK: ./answer.csv, 3349 строк, chat_id как строки (пример: '37854084096')
+           тест: доля с ценой  OOF val: предсказано  OOF val: в эталоне
+vertical
+Goods                   0.351                 0.351               0.347
+Realty                  0.274                 0.224               0.229
+Services                0.100                 0.088               0.079
+Transport               0.528                 0.523               0.520
+цены с запятой (будут в кавычках): 31
+пример строк:
+    chat_id target_price
+37854084096          200
+24458979939         8000
+61516419594         1000
+13302615596          170
+76483279264          270
+[pipeline 07:57:30] готово 05_predict.ipynb за 0.1 мин
+[pipeline 07:57:30] версия v8_llm5: OOF macro-F1 = 0.9061, источники = ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2', 'rurobE', 'taptE', 'spanE', 'llm', 'llm2', 'llm5'] -> submission/answer_v8_llm5.csv
+[pipeline 07:57:31] старт 06_analyze_errors.ipynb
+
+=== 2026-12-12 07:57:35 CV_MODE=kfold SMOKE=False ===
+vertical                              Goods  Realty  Services  Transport    All
+cat
+верная цена                            2138    1366       514       3540   7558
+верный NONE                            3576    3688      4207       3627  15098
+лишняя цена                              70      58       129         90    347
+неверная: выбрана меньшая сумма          19       8        16         28     71
+неверная: другая сумма                   13      15        10         29     67
+неверная: нет в кандидатах                4       7         5          7     23
+неверная: та же сумма, другой формат     11      26         7         15     59
+пропуск: кандидат не первый               8      21         6         26     61
+пропуск: нет в кандидатах                 4       0         4          5     13
+пропуск: ниже порога                     39      53        44         51    187
+All                                    5882    5242      4942       7418  23484
+
+F1, если исправить категорию (при прочих равных):
+vertical                               Goods  Transport  Realty  Services
+F1                                    0.9521     0.9555  0.9180    0.7988
+лишняя цена                           0.0151     0.0117  0.0182    0.0890
+неверная: выбрана меньшая сумма       0.0085     0.0076  0.0054    0.0249
+неверная: другая сумма                0.0058     0.0078  0.0101    0.0155
+неверная: нет в кандидатах            0.0018     0.0019  0.0047    0.0078
+неверная: та же сумма, другой формат  0.0049     0.0040  0.0175    0.0109
+пропуск: кандидат не первый           0.0019     0.0037  0.0076    0.0056
+пропуск: нет в кандидатах             0.0009     0.0007  0.0000    0.0037
+пропуск: ниже порога                  0.0090     0.0071  0.0189    0.0397
+
+доля ошибок по длине диалога:
+              mean  size
+n_msgs_bin
+(0, 2]      0.015  6034
+(2, 4]      0.021  6624
+(4, 8]      0.035  5359
+(8, 16]     0.056  3522
+(16, 1000]  0.108  1945
+
+=== лишняя цена ===
+[Goods] эталон='NONE' ответ='7' p=0.56
+[Services] эталон='NONE' ответ='2500' p=0.92
+[Realty] эталон='NONE' ответ='30' p=0.79
+[Services] эталон='NONE' ответ='50₽' p=0.62
+[Goods] эталон='NONE' ответ='3500' p=0.60
+
+=== неверная: выбрана меньшая сумма ===
+[Goods] эталон='37 000' ответ='37' p=0.61
+[Goods] эталон='6500' ответ='35' p=0.71
+[Services] эталон='230000' ответ='200000' p=0.44
+[Services] эталон='100' ответ='90' p=0.75
+[Transport] эталон='800' ответ='600' p=0.89
+
+=== неверная: другая сумма ===
+[Services] эталон='3 рубля камень' ответ='8000 рублей' p=0.62
+[Goods] эталон='50' ответ='50.000' p=0.74
+[Realty] эталон='60' ответ='60 пару тыс' p=0.73
+[Realty] эталон='2600' ответ='2500000' p=0.70
+[Services] эталон='80 тысяч' ответ='100 тысяч' p=0.63
+
+=== неверная: нет в кандидатах ===
+[Goods] эталон='1000' ответ='тысячу' p=0.99
+[Realty] эталон='250 тыс' ответ='250' p=0.67
+[Realty] эталон='4.4' ответ='4' p=0.63
+[Transport] эталон='лям чик' ответ='лям' p=0.60
+[Services] эталон='500 тыс' ответ='500тыс' p=0.64
+
+=== неверная: та же сумма, другой формат ===
+[Realty] эталон='3400' ответ='3.400' p=0.63
+[Goods] эталон='1р' ответ='1 р' p=0.42
+[Services] эталон='35тр' ответ='35000₽' p=0.40
+[Realty] эталон='100 ты' ответ='100' p=0.52
+[Realty] эталон='1.3 нал' ответ='1.3' p=0.67
+
+=== пропуск: кандидат не первый ===
+[Transport] эталон='415' ответ='NONE' p=0.44
+[Goods] эталон='9440' ответ='NONE' p=0.29
+[Realty] эталон='1.5 млн руб' ответ='NONE' p=0.40
+[Realty] эталон='5.5' ответ='NONE' p=0.18
+[Transport] эталон='40' ответ='NONE' p=0.20
+
+=== пропуск: нет в кандидатах ===
+[Goods] эталон='35' ответ='NONE' p=0.00
+[Services] эталон='5' ответ='NONE' p=0.00
+[Transport] эталон='160' ответ='NONE' p=0.00
+[Goods] эталон='2' ответ='NONE' p=0.00
+[Transport] эталон='750000 тысяч рубль в рубль' ответ='NONE' p=0.27
+
+=== пропуск: ниже порога ===
+[Services] эталон='тысячи две' ответ='NONE' p=0.28
+[Realty] эталон='1.6 млн' ответ='NONE' p=0.28
+[Transport] эталон='420т.р' ответ='NONE' p=0.22
+[Transport] эталон='50000' ответ='NONE' p=0.15
+[Realty] эталон='80' ответ='NONE' p=0.01
+
+828 ошибок -> ./artifacts/work/misses.csv (не коммитить)
+[pipeline 07:57:38] готово 06_analyze_errors.ipynb за 0.1 мин
+[pipeline 07:57:38] конвейер v8 завершён
+[pipeline 07:57:38] старт 07_gate_and_shift.ipynb
+
+=== 2026-12-12 07:57:42 CV_MODE=kfold SMOKE=False ===
+источники: ['rurob', 'rurob2', 'rurob_tapt', 'rurob_tapt2', 'rurobE', 'taptE', 'spanE', 'llm', 'llm2', 'llm5'], OOF ранжировщика 0.9061
+диалогов: 23484 (с кандидатами 13764), тест 3349; признаков привратника 187
+log loss привратника по числу деревьев: {100: 0.1503, 200: 0.1376, 300: 0.1389, 400: 0.1402, 600: 0.1435, 800: 0.1472, 1200: 0.1562} -> 200
+ранжировщик (все)                  macro-F1=0.9061 | Goods=0.9521 Trans=0.9555 Realt=0.9180 Servi=0.7988
+ранжировщик (только val)           macro-F1=0.9103 | Goods=0.9621 Trans=0.9512 Realt=0.9196 Servi=0.8081
+ранжировщик: честно на val         macro-F1=0.8973 | Goods=0.9591 Trans=0.9496 Realt=0.9196 Servi=0.7609
+   пороги: {'Goods': 0.39, 'Transport': 0.492, 'Realty': 0.48, 'Services': 0.29}
+привратник (все)                   macro-F1=0.9034 | Goods=0.9506 Trans=0.9538 Realt=0.9133 Servi=0.7957
+привратник (только val)            macro-F1=0.9081 | Goods=0.9608 Trans=0.9475 Realt=0.9079 Servi=0.8163
+привратник: честно на val          macro-F1=0.8996 | Goods=0.9608 Trans=0.9455 Realt=0.9003 Servi=0.7917
+   пороги: {'Goods': 0.271, 'Transport': 0.565, 'Realty': 0.315, 'Services': 0.25}
+ранжировщик: порог с train         macro-F1=0.8927 | Goods=0.9592 Trans=0.9504 Realt=0.9196 Servi=0.7416
+ранжировщик: ожидаемый F1          macro-F1=0.8926 | Goods=0.9592 Trans=0.9501 Realt=0.9196 Servi=0.7416
+ранжировщик: EM + ожидаемый F1     macro-F1=0.8927 | Goods=0.9621 Trans=0.9501 Realt=0.9085 Servi=0.7500
+ vertical  src_rate  pi_src  pi_tgt  exp_prices  predicted  exp_f1
+    Goods    0.3862  0.6477  0.6324       319.1        319  0.9572
+Transport    0.4939  0.7650  0.8029       751.1        758  0.9587
+   Realty    0.2940  0.5637  0.4832       153.2        149  0.9153
+ Services    0.1285  0.1824  0.1001        38.0         41  0.7826
+   доля цен в val на самом деле: {'Goods': 0.3469, 'Realty': 0.2285, 'Services': 0.0793, 'Transport': 0.5199}
+привратник: порог с train          macro-F1=0.8997 | Goods=0.9608 Trans=0.9468 Realt=0.8997 Servi=0.7917
+привратник: ожидаемый F1           macro-F1=0.8999 | Goods=0.9608 Trans=0.9475 Realt=0.8997 Servi=0.7917
+привратник: EM + ожидаемый F1      macro-F1=0.8858 | Goods=0.9608 Trans=0.9495 Realt=0.8997 Servi=0.7333
+ vertical  src_rate  pi_src  pi_tgt  exp_prices  predicted  exp_f1
+    Goods    0.3862  0.6477  0.6314       318.6        322  0.9564
+Transport    0.4939  0.7650  0.8031       751.3        761  0.9585
+   Realty    0.2940  0.5637  0.4840       153.5        152  0.9155
+ Services    0.1285  0.1823  0.1014        38.5         43  0.7743
+   доля цен в val на самом деле: {'Goods': 0.3469, 'Realty': 0.2285, 'Services': 0.0793, 'Transport': 0.5199}
+OOF заново против 04: макс. разница 0.00e+00 (должна быть ~0)
+средняя вероятность лучшего кандидата: OOF 0.5630, тест дообученной моделью 0.6060, тест средним фолдов 0.6062
+EM на тесте (привратник, среднее фолдов):
+ vertical  src_rate  pi_src  pi_tgt  exp_prices  predicted  exp_f1
+    Goods    0.3801  0.6445  0.6186       319.0        317  0.9476
+Transport    0.4989  0.7701  0.8066       686.6        690  0.9592
+   Realty    0.2854  0.5552  0.5525       163.7        162  0.9143
+ Services    0.1226  0.1762  0.1274        46.9         50  0.7337
+EM на тесте (ранжировщик как в 05):
+ vertical  src_rate  pi_src  pi_tgt  exp_prices  predicted  exp_f1
+    Goods    0.3801  0.6445  0.6200       319.7        312  0.9515
+Transport    0.4989  0.7701  0.8117       691.0        690  0.9615
+   Realty    0.2854  0.5552  0.5519       163.5        160  0.9201
+ Services    0.1226  0.1763  0.1310        48.3         47  0.7554
+как в 05               совпадает с 05 в 1.0000 диалогов -> -
+v9a_cvavg              совпадает с 05 в 0.9967 диалогов -> submission/answer_v9a_cvavg.csv
+v9b_cvavg_gate         совпадает с 05 в 0.9884 диалогов -> submission/answer_v9b_cvavg_gate.csv
+v9c_cvavg_gate_shift   совпадает с 05 в 0.9919 диалогов -> submission/answer_v9c_cvavg_gate_shift.csv
+v9d_gate               совпадает с 05 в 0.9884 диалогов -> submission/answer_v9d_gate.csv
+v9e_shift              совпадает с 05 в 0.9931 диалогов -> submission/answer_v9e_shift.csv
+
+доля диалогов с ценой:
+           как в 05  v9a_cvavg  v9b_cvavg_gate  v9c_cvavg_gate_shift  v9d_gate  v9e_shift  val: в эталоне
+vertical
+Goods         0.351      0.353           0.359                 0.348     0.359      0.342           0.347
+Realty        0.274      0.278           0.293                 0.279     0.293      0.276           0.229
+Services      0.100      0.104           0.111                 0.089     0.112      0.084           0.079
+Transport     0.528      0.528           0.519                 0.532     0.517      0.532           0.520
+p1                   0.4202
+p_sum                0.1987
+margin               0.1052
+taptE_null           0.0970
+rurob_tapt_null      0.0286
+mean_src_prob        0.0218
+rurob2_null          0.0143
+rurob_tapt2_null     0.0112
+llm5_score           0.0058
+rurob_tapt2_score    0.0056
+spanE_prob           0.0045
+taptE_score          0.0043
+rurob_tapt_score     0.0036
+llm2_score           0.0032
+rurob_tapt2_prob     0.0031
+[pipeline 08:01:16] готово 07_gate_and_shift.ipynb за 3.6 мин
+[pipeline 08:01:16] 07 завершён - всё готово

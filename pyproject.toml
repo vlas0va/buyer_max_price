@@ -1,0 +1,31 @@
+[project]
+name = "avito-buyer-max-price"
+version = "1.0.0"
+description = "Максимальная цена покупателя из диалога Авито: span-модели + LLM + ранжировщик кандидатов"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "accelerate>=1.15.0",
+    "bitsandbytes>=0.45.0",
+    "catboost>=1.2.10",
+    "lightgbm>=4.7.0",
+    "numpy>=2.4.6",
+    "pandas>=3.0.6",
+    "peft>=0.17.0",
+    "pyarrow>=25.0.1",
+    "safetensors>=0.8.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.14.0",
+    "tqdm>=4.66.5",
+    "transformers>=5.17.0",
+]
+
+[[tool.uv.index]]
+url = "https://download.pytorch.org/whl/cu130"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "nbconvert>=7.16",
+    "pytest>=8.0",
+]

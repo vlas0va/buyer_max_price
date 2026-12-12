@@ -1,0 +1,14 @@
+# данные задачи и всё посчитанное (в artifacts/work/misses.csv - тексты переписок)
+data/
+artifacts*/
+answer.csv
+answer_smoke.csv
+submission/*.csv
+# служебное
+*.zip
+ИНСТРУКЦИЯ*.txt
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+*.pyc
+.pytest_cache/
