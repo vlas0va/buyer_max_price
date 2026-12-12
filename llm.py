@@ -5,8 +5,8 @@
 Так ответ всегда - точная подстрока диалога, а вероятности идут признаками в ранжировщик.
 
 Левое выравнивание (padding слева) + logits_to_keep: логиты считаются только для
-последних токенов, где стоит ответ. Иначе логиты [batch, длина, 150к словаря] не
-помещаются в 6 ГБ.
+последних токенов, где стоит ответ: логиты [batch, длина, 150к словаря] целиком
+не помещаются в память.
 """
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def load_llm(cfg, adapter_dir=None, train=False):
             load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_use_double_quant=True,
             bnb_4bit_compute_dtype=_dtype())
         kw["device_map"] = {"": 0}
-    # use_kernels=False: иначе transformers на GPU подгружает liger-ядра, которым нужен triton (под Windows его нет)
+    # use_kernels=False: не подгружать ядра с Hugging Face Hub (им нужен triton, под Windows его нет)
     model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=_dtype(), use_kernels=False, **kw)
     if "device_map" not in kw:
         model.to("cuda" if torch.cuda.is_available() else "cpu")

@@ -47,8 +47,7 @@ class SpanModel(nn.Module):
     def __init__(self, backbone: str, grad_ckpt: bool = False, head: str = "linear"):
         super().__init__()
         from transformers import AutoModel
-        # use_kernels=False: не тянуть ускоренные ядра с Hugging Face (на Windows им нужен triton,
-        # а без интернета или при лимите запросов загрузка падает с 429)
+        # use_kernels=False: не подгружать ядра с Hugging Face Hub (им нужен triton, под Windows его нет)
         self.encoder = AutoModel.from_pretrained(backbone, use_kernels=False)
         self.encoder.float()                      # мастер-веса fp32, вычисления в autocast
         if grad_ckpt:
@@ -219,7 +218,7 @@ def _optimizer(model, cfg):
             import bitsandbytes as bnb
             return bnb.optim.AdamW8bit(groups, lr=cfg["lr"], betas=(0.9, 0.98), eps=1e-6)
         except Exception as ex:  # noqa: BLE001
-            print(f"  bitsandbytes недоступен ({ex}); обычный AdamW (может не хватить 6 ГБ для large)")
+            print(f"  bitsandbytes недоступен ({ex}); обычный AdamW (может не хватить памяти для large)")
     return torch.optim.AdamW(groups, lr=cfg["lr"], betas=(0.9, 0.98), eps=1e-6)
 
 

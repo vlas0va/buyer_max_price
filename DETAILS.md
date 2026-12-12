@@ -273,7 +273,7 @@ data/train.csv  data/val.csv  data/test.csv
 Сами переписки, артефакты, OOF-предсказания и `misses.csv` в репозиторий не попадают (`.gitignore`).
 Модели скачиваются с Hugging Face при первом запуске (заранее - `python download_models.py`).
 
-Особенности Windows, на которые ушло время:
+Особенности Windows:
 - **NVIDIA Control Panel → CUDA Sysmem Fallback Policy → Prefer No Sysmem Fallback.** Иначе при нехватке
   видеопамяти драйвер молча переносит её в RAM, и оценка LLM замедляется в разы вместо ошибки OOM;
 - `use_kernels=False` при загрузке моделей: иначе transformers подтягивает ядра с Hugging Face Hub,
@@ -341,7 +341,6 @@ SMOKE=1 ./run_all.sh               # весь пайплайн на 300 диал
 | `config.py` | все параметры моделей и пути, режимы `CV_MODE`, `SMOKE` |
 | `00_*` … `07_*.ipynb` | шаги пайплайна (см. таблицу выше) |
 | `run_all.ipynb`, `run_all.sh` | весь пайплайн по очереди, с копией ответа каждой версии в `submission/` |
-| `run_pipeline*.ipynb` | фактические прогоны по этапам (v1–v4, v5, v6–v7, v8 + 07) с выводом |
 | `candidates.py` | извлечение сумм из реплик покупателя, маскирование |
 | `values.py` | числовое значение суммы ("1 млн 200" -> 1 200 000) |
 | `data.py` | загрузка, фолды, текст диалога, разметка позиций ответа |
